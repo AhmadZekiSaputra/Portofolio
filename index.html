@@ -1,456 +1,1500 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ahmad Zeki Saputra | Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ahmad Zeki Saputra | IT Portfolio</title>
+
+<meta name="description"
+content="Portfolio Ahmad Zeki Saputra - Web Development, Network Engineering, Internet of Things dan IT Administration.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
 
 <link rel="stylesheet"
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{font:15px Inter,sans-serif;color:#1e293b;line-height:1.7}
-a{text-decoration:none;color:inherit}
-img{max-width:100%;display:block}
-.container{width:90%;max-width:1100px;margin:auto}
-section{padding:75px 0}
-.gray{background:#f8fafc}
 
-h1,h2,h3{font-family:Poppins;color:#0f172a}
-h1{font-size:clamp(40px,6vw,62px);line-height:1.1;margin:10px 0}
-h2{font-size:32px;margin:5px 0 15px}
-h3{font-size:18px}
-.label{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#2563eb}
-.desc{color:#64748b;text-align:justify}
-
-/* HEADER */
-header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #eee}
-header .container,footer .container{width:100%;max-width:none;padding:0 3%}
-
-nav{height:70px;display:flex;align-items:center;justify-content:space-between}
-.logo{font:bold 20px Poppins}
-.logo span,h1 span{color:#2563eb}
-
-.menu{display:flex;gap:20px;list-style:none;font-size:13px;color:#475569}
-.menu a:hover{color:#2563eb}
-.toggle{display:none;border:0;background:none;font-size:24px}
-
-/* HERO */
-.hero{min-height:calc(100vh - 70px);display:flex;align-items:center}
-.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center}
-.hero-title{font-size:19px;color:#64748b;margin-bottom:15px}
-.profile{width:310px;height:380px;object-fit:cover;border-radius:14px;margin:auto}
-
-.buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.btn{padding:10px 16px;border-radius:5px;font-size:13px}
-.primary{background:#2563eb;color:#fff}
-.secondary{border:1px solid #ddd}
-.primary:hover{background:#1d4ed8}
-.secondary:hover{border-color:#2563eb;color:#2563eb}
-
-/* ANIMATION */
-.fade{opacity:0;transform:translateY(35px);transition:.7s ease}
-.fade.left{transform:translateX(-35px)}
-.fade.right{transform:translateX(35px)}
-.fade.show{opacity:1;transform:none}
-
-/* ABOUT */
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;margin-top:30px}
-.about-column{display:flex;flex-direction:column;gap:40px}
-
-.tech{margin-top:12px;color:#64748b}
-.tech div{margin:7px 0}
-.tech b{color:#0f172a}
-
-/* SKILLS */
-.skills{
-display:grid;
-grid-template-columns:repeat(5,1fr);
-gap:14px;
-margin-top:30px
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
-.skill{
-padding:15px 8px;
-text-align:center;
-border:1px solid #e2e8f0;
-border-radius:8px;
-background:#fff;
-font-size:13px;
-transition:.3s
-}
-
-.skill:hover{
-transform:translateY(-4px);
-box-shadow:0 8px 20px #0001
-}
-
-.skill img{
-width:40px;
-height:40px;
-object-fit:contain;
-margin:0 auto 7px
-}
-
-/* PROJECT & CERTIFICATE */
-.grid,.cert-grid,.timeline{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:20px;
-margin-top:30px
-}
-
-.card,.cert,.job,.edu{
-background:#fff;
-border:1px solid #e2e8f0;
-border-radius:8px;
-overflow:hidden;
-transition:.3s
-}
-
-.card:hover,.cert:hover,.job:hover{
-transform:translateY(-4px);
-box-shadow:0 10px 25px #0001
-}
-
-.card-body,.cert-body,.job,.edu{padding:20px}
-
-.card p,.cert p,.job p,.edu p{
-font-size:13px;
-color:#64748b
-}
-
-/* PROJECT */
-.project-img{
-width:100%;
-height:210px;
-object-fit:cover
-}
-
-.tags{
-display:flex;
-gap:6px;
-flex-wrap:wrap;
-margin-top:12px
-}
-
-.tag{
-background:#f1f5f9;
-padding:4px 8px;
-border-radius:4px;
-font-size:11px
-}
-
-.project-link{
-display:inline-flex;
-gap:7px;
-align-items:center;
-margin-top:17px;
-padding:8px 12px;
-background:#2563eb;
-color:#fff;
-border-radius:5px;
-font-size:12px
-}
-
-.project-link:hover{background:#1d4ed8}
-
-/* CERTIFICATE */
-.cert img{
-width:100%;
-height:240px;
-object-fit:contain;
-background:#f8fafc;
-padding:10px;
-cursor:zoom-in
-}
-
-.cert:last-child,.job:last-child{
-grid-column:1/-1;
-width:calc(50% - 10px);
-justify-self:center
-}
-
-.year{
-font-size:12px;
-color:#2563eb;
-font-weight:700
-}
-
-/* CONTACT */
-.contact{text-align:center;max-width:700px;margin:auto}
-
-.socials{
-display:flex;
-justify-content:center;
-gap:10px;
-margin-top:22px
-}
-
-.socials a{
-width:42px;
-height:42px;
-border:1px solid #ddd;
-border-radius:50%;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:17px;
-transition:.3s
-}
-
-.socials a:hover{
-color:#2563eb;
-border-color:#2563eb;
-transform:translateY(-3px)
-}
-
-/* FOOTER */
-footer{
-background:#0f172a;
-color:#cbd5e1;
-padding:50px 0 20px
-}
-
-.footer{
-display:grid;
-grid-template-columns:1.5fr 1fr 1fr;
-gap:40px
-}
-
-footer h2,footer h3{color:#fff}
-footer h2{font-size:27px}
-footer h3{font-size:17px;margin-bottom:12px}
-footer a,footer p{font-size:13px;display:block;margin-bottom:7px}
-footer a:hover{color:#fff}
-
-.line{
-height:1px;
-background:#334155;
-margin:30px 0 20px
-}
-
-.copy{
-text-align:center;
-color:#64748b;
-font-size:11px;
-margin-top:20px
-}
-
-/* ZOOM */
-.lightbox{
-display:none;
-position:fixed;
-inset:0;
-background:#000c;
-z-index:100;
-align-items:center;
-justify-content:center;
-padding:20px
-}
-
-.lightbox.active{display:flex}
-
-.lightbox img{
-max-width:95%;
-max-height:90vh;
-background:#fff
-}
-
-.close{
-position:absolute;
-top:20px;
-right:25px;
-border:0;
-border-radius:50%;
-width:40px;
-height:40px;
-font-size:25px;
-cursor:pointer
-}
-
-/* CHAT */
-.chat-btn,.top{
-position:fixed;
-right:25px;
-border:0;
-border-radius:50%;
-color:#fff;
-cursor:pointer;
-z-index:30
-}
-
-.chat-btn{
-bottom:25px;
-width:52px;
-height:52px;
-background:#2563eb;
-font-size:19px
-}
-
-.top{
-bottom:90px;
-width:45px;
-height:45px;
-background:#0f172a;
-display:none
-}
-
-.top.show{display:block}
-
-.chat{
-position:fixed;
-right:25px;
-bottom:90px;
-width:310px;
-background:#fff;
-border:1px solid #ddd;
-border-radius:9px;
-box-shadow:0 10px 35px #0002;
-display:none;
-overflow:hidden;
-z-index:30
-}
-
-.chat.active{display:block}
-
-.chat-head{
-background:#0f172a;
-color:#fff;
-padding:12px;
-font-size:13px
-}
-
-.chat-body{
-height:210px;
-padding:12px;
-overflow:auto;
-font-size:12px
-}
-
-.bot,.user{
-padding:8px 10px;
-border-radius:7px;
-margin-bottom:7px;
-max-width:85%
-}
-
-.bot{background:#f1f5f9}
-.user{background:#2563eb;color:#fff;margin-left:auto}
-
-.chat-input{
-display:flex;
-border-top:1px solid #eee
-}
-
-.chat-input input{
-flex:1;
-border:0;
-outline:0;
-padding:10px;
-font-size:12px
-}
-
-.chat-input button{
-border:0;
-background:#2563eb;
-color:#fff;
-padding:0 13px
-}
-
-/* MOBILE */
-@media(max-width:800px){
-
-.menu{
-display:none;
-position:absolute;
-top:70px;
-left:3%;
-right:3%;
-padding:18px;
-background:#fff;
-border:1px solid #eee;
-border-radius:7px;
-flex-direction:column;
-gap:14px
-}
-
-.menu.active{display:flex}
-.toggle{display:block}
-
-.hero-grid,
-.about-grid,
-.grid,
-.cert-grid,
-.timeline{
-grid-template-columns:1fr
-}
-
-.profile{
-width:270px;
-height:330px
-}
-
-.skills{
-grid-template-columns:repeat(3,1fr)
-}
-
-.cert:last-child,
-.job:last-child{
-grid-column:auto;
-width:100%
-}
-
-.footer{
-grid-template-columns:1fr 1fr
-}
-}
-
-@media(max-width:500px){
-
-section{padding:60px 0}
-
-.skills{
-grid-template-columns:repeat(2,1fr)
-}
-
-.footer{
-grid-template-columns:1fr
-}
-
-.chat{
-left:15px;
-right:15px;
-width:auto
-}
-
-.chat-btn,.top{
-right:15px
-}
-}
-/* Hilangkan scrollbar */
 html{
-scrollbar-width:none;
+    scroll-behavior:smooth;
+    scroll-padding-top:75px;
+    scrollbar-width:none;
 }
 
 html::-webkit-scrollbar{
-display:none;
+    display:none;
 }
+
+body{
+    font-family:Inter,sans-serif;
+    background:#fff;
+    color:#1e293b;
+    line-height:1.7;
+    overflow-x:hidden;
+}
+
+img,video{
+    max-width:100%;
+}
+
+img{
+    display:block;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+button,input{
+    font-family:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+.container{
+    width:min(92%,1120px);
+    margin:auto;
+}
+
+section{
+    padding:90px 0;
+}
+
+.gray{
+    background:#f8fafc;
+}
+
+h1,h2,h3{
+    font-family:Poppins,sans-serif;
+    color:#0f172a;
+}
+
+h1{
+    font-size:clamp(38px,6vw,64px);
+    line-height:1.05;
+}
+
+h2{
+    font-size:clamp(28px,4vw,38px);
+    line-height:1.2;
+    margin:6px 0 15px;
+}
+
+h3{
+    font-size:18px;
+    line-height:1.4;
+}
+
+.label{
+    color:#2563eb;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:2px;
+    text-transform:uppercase;
+}
+
+.desc{
+    color:#64748b;
+    text-align:justify;
+}
+
+
+/* ================= HEADER ================= */
+
+header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:rgba(255,255,255,.88);
+    backdrop-filter:blur(18px);
+    border-bottom:1px solid #e2e8f0;
+    box-shadow:0 5px 25px rgba(15,23,42,.04);
+}
+
+nav{
+    height:72px;
+    padding:0 30px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo{
+    font-family:Poppins,sans-serif;
+    font-size:19px;
+    font-weight:800;
+    white-space:nowrap;
+}
+
+.logo span{
+    color:#2563eb;
+}
+
+.menu{
+    display:flex;
+    align-items:center;
+    gap:21px;
+    list-style:none;
+    font-size:12px;
+    font-weight:600;
+    color:#475569;
+}
+
+.menu a{
+    position:relative;
+    transition:.25s;
+}
+
+.menu a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-7px;
+    width:0;
+    height:2px;
+    background:#2563eb;
+    border-radius:5px;
+    transition:.25s;
+}
+
+.menu a:hover{
+    color:#2563eb;
+}
+
+.menu a:hover::after{
+    width:100%;
+}
+
+.toggle{
+    display:none;
+    border:0;
+    background:none;
+    font-size:23px;
+    color:#0f172a;
+}
+
+
+/* ================= COVER ================= */
+
+.cover{
+    position:relative;
+    height:430px;
+    overflow:hidden;
+    background:#020617;
+}
+
+.cover-video{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:.9;
+}
+
+.cover-overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        180deg,
+        rgba(2,6,23,.10),
+        rgba(2,6,23,.20) 40%,
+        rgba(2,6,23,.75)
+    );
+}
+
+.cover-content{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:#fff;
+}
+
+.cover-content h2{
+    color:#fff;
+    font-size:clamp(30px,5vw,55px);
+    margin-bottom:8px;
+}
+
+.cover-content p{
+    color:#dbeafe;
+    font-size:14px;
+}
+
+.cover-line{
+    width:70px;
+    height:3px;
+    margin:18px auto;
+    background:#60a5fa;
+    border-radius:10px;
+}
+
+
+/* ================= PROFILE ================= */
+
+.profile-area{
+    position:relative;
+    z-index:5;
+    margin-top:-100px;
+}
+
+.profile-box{
+    display:grid;
+    grid-template-columns:180px 1fr;
+    gap:32px;
+    align-items:center;
+    padding:28px;
+    background:rgba(255,255,255,.97);
+    border:1px solid #e2e8f0;
+    border-radius:20px;
+    box-shadow:0 25px 60px rgba(15,23,42,.12);
+}
+
+.profile{
+    width:170px;
+    height:190px;
+    object-fit:cover;
+    border-radius:16px;
+    border:5px solid #fff;
+    box-shadow:0 10px 30px rgba(15,23,42,.15);
+}
+
+.profile-info h1{
+    margin:4px 0 5px;
+}
+
+.profile-info h1 span{
+    color:#2563eb;
+}
+
+.title{
+    color:#64748b;
+    font-size:15px;
+    margin-bottom:12px;
+}
+
+.profile-links{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:8px;
+    margin-top:16px;
+}
+
+.profile-buttons{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-top:14px;
+}
+
+.profile-buttons .btn{
+    white-space:nowrap;
+}
+
+@media(max-width:850px){
+
+    .profile-buttons{
+        justify-content:center;
+    }
+
+}
+.profile-links a{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    padding:7px 12px;
+    border:1px solid #e2e8f0;
+    border-radius:8px;
+    color:#475569;
+    font-size:11px;
+    transition:.25s;
+}
+
+.profile-links a:hover{
+    color:#2563eb;
+    border-color:#2563eb;
+    transform:translateY(-2px);
+}
+
+
+/* ================= BUTTON ================= */
+
+.buttons{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:20px;
+}
+
+.btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    padding:10px 17px;
+    border-radius:8px;
+    font-size:12px;
+    font-weight:600;
+    transition:.25s;
+}
+
+.primary{
+    color:#fff;
+    background:#2563eb;
+    box-shadow:0 8px 20px rgba(37,99,235,.20);
+}
+
+.primary:hover{
+    background:#1d4ed8;
+    transform:translateY(-3px);
+}
+
+.secondary{
+    border:1px solid #cbd5e1;
+    background:#fff;
+}
+
+.secondary:hover{
+    color:#2563eb;
+    border-color:#2563eb;
+    transform:translateY(-3px);
+}
+
+
+/* ================= ANIMATION ================= */
+
+.fade{
+    opacity:0;
+    transform:translateY(30px);
+    transition:
+        opacity .7s ease,
+        transform .7s ease;
+}
+
+.fade.show{
+    opacity:1;
+    transform:none;
+}
+
+
+/* ================= ABOUT ================= */
+
+.about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:55px;
+    margin-top:35px;
+}
+
+.about-column{
+    display:flex;
+    flex-direction:column;
+    gap:35px;
+}
+
+.tech{
+    display:grid;
+    gap:9px;
+    margin-top:14px;
+}
+
+.tech div{
+    padding:10px 13px;
+    background:#fff;
+    border:1px solid #e2e8f0;
+    border-radius:9px;
+    font-size:12px;
+    transition:.25s;
+}
+
+.tech div:hover{
+    border-color:#bfdbfe;
+    transform:translateX(4px);
+}
+
+.tech b{
+    color:#0f172a;
+}
+
+
+/* ================= SPECIALITY ================= */
+
+.speciality{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:16px;
+    margin-top:35px;
+}
+
+.special{
+    position:relative;
+    padding:26px 17px;
+    background:#fff;
+    border:1px solid #e2e8f0;
+    border-radius:15px;
+    text-align:center;
+    overflow:hidden;
+    transition:.35s;
+}
+
+.special::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0;
+    width:100%;
+    height:3px;
+    background:#2563eb;
+    transform:scaleX(0);
+    transform-origin:left;
+    transition:.35s;
+}
+
+.special:hover{
+    transform:translateY(-7px);
+    box-shadow:0 20px 40px rgba(15,23,42,.09);
+}
+
+.special:hover::before{
+    transform:scaleX(1);
+}
+
+.special i{
+    display:block;
+    margin-bottom:12px;
+    color:#2563eb;
+    font-size:28px;
+}
+
+.special h3{
+    font-size:15px;
+}
+
+.special p{
+    margin-top:6px;
+    color:#64748b;
+    font-size:11px;
+}
+
+
+/* ================= SKILLS ================= */
+
+.skills{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:12px;
+    margin-top:30px;
+}
+
+.skill{
+    padding:18px 8px;
+    background:#fff;
+    border:1px solid #e2e8f0;
+    border-radius:11px;
+    text-align:center;
+    font-size:11px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.skill:hover{
+    transform:translateY(-5px);
+    border-color:#bfdbfe;
+    box-shadow:0 12px 25px rgba(15,23,42,.07);
+}
+
+.skill i{
+    display:block;
+    margin-bottom:8px;
+    color:#2563eb;
+    font-size:24px;
+}
+
+
+/* ================= PROJECT ================= */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:22px;
+    margin-top:35px;
+}
+
+.card{
+    overflow:hidden;
+    background:#fff;
+    border:1px solid #e2e8f0;
+    border-radius:16px;
+    transition:.35s;
+}
+
+.card:hover{
+    transform:translateY(-7px);
+    box-shadow:0 25px 50px rgba(15,23,42,.10);
+}
+
+.project-media{
+    position:relative;
+    width:100%;
+    height:230px;
+    overflow:hidden;
+    background:#020617;
+}
+
+.project-img,
+.project-video{
+    width:100%;
+    height:100%;
+    display:block;
+    object-fit:cover;
+    transition:transform .7s ease;
+}
+
+.card:hover .project-img,
+.card:hover .project-video{
+    transform:scale(1.06);
+}
+
+.project-media::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        180deg,
+        transparent 55%,
+        rgba(2,6,23,.45)
+    );
+    pointer-events:none;
+}
+
+.video-badge{
+    position:absolute;
+    top:13px;
+    left:13px;
+    z-index:3;
+    display:flex;
+    align-items:center;
+    gap:7px;
+    padding:7px 11px;
+    color:#fff;
+    background:rgba(2,6,23,.68);
+    border:1px solid rgba(255,255,255,.18);
+    border-radius:30px;
+    backdrop-filter:blur(10px);
+    font-size:10px;
+    font-weight:700;
+}
+
+.video-badge i{
+    color:#60a5fa;
+}
+
+.card-body{
+    padding:22px;
+}
+
+.card-body h3{
+    margin:5px 0 8px;
+}
+
+.card-body p{
+    color:#64748b;
+    font-size:12px;
+}
+
+.tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-top:13px;
+}
+
+.tag{
+    padding:4px 8px;
+    color:#2563eb;
+    background:#eff6ff;
+    border-radius:6px;
+    font-size:9px;
+    font-weight:600;
+}
+
+.project-link{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    margin-top:17px;
+    padding:9px 13px;
+    color:#fff;
+    background:#2563eb;
+    border:0;
+    border-radius:7px;
+    font-size:11px;
+    font-weight:600;
+    transition:.25s;
+}
+
+.project-link:hover{
+    background:#1d4ed8;
+    transform:translateY(-2px);
+}
+
+.iot-card{
+    border:1px solid #bfdbfe;
+    box-shadow:0 10px 35px rgba(37,99,235,.06);
+}
+
+
+/* ================= PROJECT DETAIL MODAL ================= */
+
+.project-modal{
+    position:fixed;
+    inset:0;
+    z-index:3000;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    background:rgba(2,6,23,.82);
+    backdrop-filter:blur(8px);
+}
+
+.project-modal.active{
+    display:flex;
+}
+.project-modal-box{
+    position:relative;
+
+    width:min(900px,100%);
+    max-height:90vh;
+
+    overflow-y:auto;
+
+    /* Hilangkan scrollbar bawaan */
+    scrollbar-width:none;
+    -ms-overflow-style:none;
+
+    background:#fff;
+
+    border-radius:18px;
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.35);
+
+    animation:modalIn .3s ease;
+}
+
+.project-modal-box::-webkit-scrollbar{
+    display:none;
+}
+
+@keyframes modalIn{
+    from{
+        opacity:0;
+        transform:translateY(25px) scale(.97);
+    }
+
+    to{
+        opacity:1;
+        transform:none;
+    }
+}
+
+.project-modal-head{
+    position:sticky;
+    top:0;
+    z-index:2;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 25px;
+    color:#fff;
+    background:#020617;
+    border-radius:18px 18px 0 0;
+}
+
+.project-modal-head h2{
+    color:#fff;
+    margin:0;
+    font-size:23px;
+}
+
+.project-modal-close{
+    width:38px;
+    height:38px;
+    border:0;
+    border-radius:50%;
+    color:#fff;
+    background:#ffffff18;
+    font-size:22px;
+    transition:.2s;
+}
+
+.project-modal-close:hover{
+    background:#ef4444;
+}
+
+.project-detail{
+    padding:28px;
+}
+
+.project-detail-cover{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    border-radius:12px;
+    margin-bottom:25px;
+}
+
+.project-detail h3{
+    margin-top:22px;
+    margin-bottom:8px;
+    font-size:16px;
+}
+
+.project-detail p{
+    color:#64748b;
+    font-size:13px;
+    text-align:justify;
+}
+
+.detail-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+    margin-top:18px;
+}
+
+.detail-box{
+    padding:17px;
+    background:#f8fafc;
+    border:1px solid #e2e8f0;
+    border-radius:10px;
+}
+
+.detail-box h4{
+    margin-bottom:6px;
+    color:#0f172a;
+    font-family:Poppins,sans-serif;
+    font-size:13px;
+}
+
+.detail-box p{
+    font-size:11px;
+    text-align:left;
+}
+
+.detail-list{
+    margin:8px 0 0 18px;
+    color:#64748b;
+    font-size:12px;
+}
+
+.detail-list li{
+    margin-bottom:5px;
+}
+
+.detail-tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+    margin-top:12px;
+}
+
+.detail-link{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-top:25px;
+    padding:11px 16px;
+    color:#fff;
+    background:#2563eb;
+    border-radius:8px;
+    font-size:12px;
+    font-weight:600;
+}
+
+.detail-link:hover{
+    background:#1d4ed8;
+}
+
+
+/* ================= DOCUMENTATION ================= */
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+    margin-top:35px;
+}
+
+.gallery-item{
+    position:relative;
+    height:220px;
+    overflow:hidden;
+    border-radius:13px;
+    background:#e2e8f0;
+    cursor:pointer;
+}
+
+.gallery img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.6s;
+}
+
+.gallery-item:hover img{
+    transform:scale(1.09);
+}
+
+.gallery-caption{
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    padding:45px 13px 13px;
+    color:#fff;
+    font-size:11px;
+    font-weight:600;
+    background:linear-gradient(
+        transparent,
+        rgba(2,6,23,.8)
+    );
+}
+
+
+/* ================= CERTIFICATE ================= */
+
+.cert-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    margin-top:35px;
+}
+
+.cert{
+    overflow:hidden;
+    background:#fff;
+    border:1px solid #e2e8f0;
+    border-radius:13px;
+    transition:.3s;
+}
+
+.cert:hover{
+    transform:translateY(-6px);
+    box-shadow:0 18px 40px rgba(15,23,42,.08);
+}
+
+.cert img{
+    width:100%;
+    height:220px;
+    object-fit:contain;
+    padding:10px;
+    background:#f8fafc;
+    cursor:zoom-in;
+}
+
+.cert-body{
+    padding:19px;
+}
+
+.cert-body h3{
+    margin:4px 0 7px;
+    font-size:15px;
+}
+
+.cert-body p{
+    color:#64748b;
+    font-size:11px;
+}
+
+.year{
+    color:#2563eb;
+    font-size:11px;
+    font-weight:800;
+}
+
+
+/* ================= EDUCATION ================= */
+
+.education-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+    margin-top:35px;
+}
+
+.edu{
+    padding:25px;
+    background:#fff;
+    border:1px solid #e2e8f0;
+    border-radius:13px;
+    box-shadow:0 10px 30px rgba(15,23,42,.04);
+    transition:.3s;
+}
+
+.edu:hover{
+    transform:translateY(-5px);
+    box-shadow:0 15px 35px rgba(15,23,42,.08);
+}
+
+.edu h3{
+    margin:5px 0;
+}
+
+.edu p{
+    color:#64748b;
+    font-size:12px;
+    text-align:justify;
+}
+
+
+/* ================= EXPERIENCE ================= */
+
+.timeline{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+    margin-top:35px;
+}
+
+.job{
+    padding:23px;
+    background:#fff;
+    border:1px solid #e2e8f0;
+    border-radius:13px;
+    transition:.3s;
+}
+
+.job:hover{
+    transform:translateY(-5px);
+    box-shadow:0 15px 35px rgba(15,23,42,.07);
+}
+
+.job h3{
+    margin:4px 0;
+}
+
+.job p{
+    color:#64748b;
+    font-size:12px;
+    text-align:justify;
+}
+
+.job p b{
+    color:#334155;
+}
+
+
+/* ================= CONTACT ================= */
+
+.contact{
+    max-width:700px;
+    margin:auto;
+    text-align:center;
+}
+
+.contact .desc{
+    text-align:center;
+}
+
+.socials{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:24px;
+}
+
+.socials a{
+    width:43px;
+    height:43px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border:1px solid #dbe2ea;
+    border-radius:50%;
+    background:#fff;
+    transition:.3s;
+}
+
+.socials a:hover{
+    color:#fff;
+    background:#2563eb;
+    border-color:#2563eb;
+    transform:translateY(-4px);
+}
+
+
+/* ================= FOOTER ================= */
+
+footer{
+    padding:55px 0 22px;
+    color:#cbd5e1;
+    background:#020617;
+}
+
+.footer{
+    display:grid;
+    grid-template-columns:1.5fr 1fr 1fr;
+    gap:40px;
+}
+
+footer h2,
+footer h3{
+    color:#fff;
+}
+
+footer h2{
+    font-size:25px;
+}
+
+footer h3{
+    margin-bottom:13px;
+    font-size:15px;
+}
+
+footer a,
+footer p{
+    display:block;
+    margin-bottom:7px;
+    color:#94a3b8;
+    font-size:11px;
+    transition:.2s;
+}
+
+footer a:hover{
+    color:#60a5fa;
+}
+
+.line{
+    height:1px;
+    margin:30px 0 20px;
+    background:#1e293b;
+}
+
+.copy{
+    margin-top:20px;
+    color:#64748b;
+    text-align:center;
+    font-size:10px;
+}
+
+
+/* ================= LIGHTBOX ================= */
+
+.lightbox{
+    position:fixed;
+    inset:0;
+    z-index:4000;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    background:rgba(0,0,0,.88);
+}
+
+.lightbox.active{
+    display:flex;
+}
+
+.lightbox img{
+    max-width:95%;
+    max-height:90vh;
+    border-radius:10px;
+}
+
+.close{
+    position:absolute;
+    top:20px;
+    right:25px;
+    width:42px;
+    height:42px;
+    border:0;
+    border-radius:50%;
+    color:#fff;
+    background:#ffffff20;
+    font-size:25px;
+}
+
+
+/* ================= CHAT ================= */
+
+.chat-btn{
+    position:fixed;
+    right:25px;
+    bottom:25px;
+    z-index:1500;
+    width:55px;
+    height:55px;
+    border:0;
+    border-radius:50%;
+    color:#fff;
+    background:#2563eb;
+    font-size:19px;
+    box-shadow:0 10px 30px rgba(37,99,235,.3);
+}
+
+.chat-btn:hover{
+    transform:translateY(-4px) scale(1.04);
+}
+
+.chat{
+    position:fixed;
+    right:25px;
+    bottom:92px;
+    z-index:1500;
+    width:320px;
+    display:none;
+    overflow:hidden;
+    background:#fff;
+    border:1px solid #e2e8f0;
+    border-radius:14px;
+    box-shadow:0 25px 60px rgba(15,23,42,.18);
+}
+
+.chat.active{
+    display:block;
+}
+
+.chat-head{
+    padding:14px;
+    color:#fff;
+    background:#020617;
+    font-size:12px;
+    font-weight:700;
+}
+
+.chat-body{
+    height:220px;
+    overflow-y:auto;
+    padding:13px;
+    font-size:11px;
+}
+
+.bot,
+.user{
+    max-width:88%;
+    margin-bottom:8px;
+    padding:9px 11px;
+    border-radius:9px;
+}
+
+.bot{
+    background:#f1f5f9;
+}
+
+.user{
+    margin-left:auto;
+    color:#fff;
+    background:#2563eb;
+}
+
+.chat-input{
+    display:flex;
+    border-top:1px solid #e2e8f0;
+}
+
+.chat-input input{
+    flex:1;
+    min-width:0;
+    padding:11px;
+    border:0;
+    outline:0;
+    font-size:11px;
+}
+
+.chat-input button{
+    padding:0 14px;
+    border:0;
+    color:#fff;
+    background:#2563eb;
+    font-size:11px;
+}
+
+
+/* ================= BACK TOP ================= */
+
+.top{
+    position:fixed;
+
+    left:25px;
+    bottom:25px;
+
+    z-index:1400;
+
+    width:43px;
+    height:43px;
+
+    display:none;
+
+    border:0;
+    border-radius:50%;
+
+    color:#fff;
+    background:#0f172a;
+
+    box-shadow:0 8px 20px rgba(15,23,42,.18);
+
+    transition:.25s;
+}
+
+.top:hover{
+    transform:translateY(-4px);
+}
+
+.top.show{
+    display:block;
+}
+
+.top.show{
+    display:block;
+}
+
+
+/* ================= TABLET ================= */
+
+@media(max-width:1000px){
+
+    nav{
+        padding:0 20px;
+    }
+
+    .menu{
+        gap:13px;
+    }
+
+    .skills{
+        grid-template-columns:repeat(5,1fr);
+    }
+
+    .speciality{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .cert-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .gallery{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+
+/* ================= MOBILE ================= */
+
+@media(max-width:850px){
+
+    .menu{
+        position:absolute;
+        top:72px;
+        left:15px;
+        right:15px;
+        display:none;
+        padding:18px;
+        flex-direction:column;
+        align-items:flex-start;
+        gap:15px;
+        background:#fff;
+        border:1px solid #e2e8f0;
+        border-radius:12px;
+        box-shadow:0 20px 40px rgba(15,23,42,.10);
+    }
+
+    .menu.active{
+        display:flex;
+    }
+
+    .toggle{
+        display:block;
+    }
+
+    .profile-box{
+        grid-template-columns:1fr;
+        text-align:center;
+        justify-items:center;
+    }
+
+    .profile-links,
+    .buttons{
+        justify-content:center;
+    }
+
+    .about-grid,
+    .grid,
+    .timeline,
+    .education-grid{
+        grid-template-columns:1fr;
+    }
+
+    .skills{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .cert-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+}
+
+
+/* ================= SMALL MOBILE ================= */
+
+@media(max-width:550px){
+
+    section{
+        padding:65px 0;
+    }
+
+    nav{
+        height:65px;
+        padding:0 15px;
+    }
+
+    .menu{
+        top:65px;
+    }
+
+    .logo{
+        font-size:16px;
+    }
+
+    .cover{
+        height:280px;
+    }
+
+    .cover-content h2{
+        font-size:30px;
+    }
+
+    .profile-area{
+        margin-top:-65px;
+    }
+
+    .profile-box{
+        padding:20px 15px;
+    }
+
+    .profile{
+        width:135px;
+        height:155px;
+    }
+
+    h1{
+        font-size:35px;
+    }
+
+    .skills{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .speciality{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .cert-grid{
+        grid-template-columns:1fr;
+    }
+
+    .gallery{
+        grid-template-columns:1fr 1fr;
+        gap:8px;
+    }
+
+    .gallery-item{
+        height:155px;
+    }
+
+    .project-media{
+        height:200px;
+    }
+
+    .footer{
+        grid-template-columns:1fr;
+    }
+
+    .chat{
+        left:15px;
+        right:15px;
+        width:auto;
+    }
+
+    .chat-btn{
+    right:15px;
+}
+
+.top{
+    left:15px;
+}
+    .project-modal{
+        padding:10px;
+    }
+
+    .project-detail{
+        padding:20px;
+    }
+
+    .project-detail-cover{
+        height:200px;
+    }
+
+    .detail-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+
+/* ================= EXTRA SMALL ================= */
+
+@media(max-width:360px){
+
+    .speciality{
+        grid-template-columns:1fr;
+    }
+
+    .gallery{
+        grid-template-columns:1fr;
+    }
+
+    .profile-links a{
+        width:100%;
+        justify-content:center;
+    }
+
+}
+
 </style>
 </head>
 
+
 <body>
 
-<!-- HEADER -->
+
+<!-- ================= HEADER ================= -->
+
 <header>
-<div class="container">
+
 <nav>
 
 <a href="#home" class="logo">
@@ -458,452 +1502,807 @@ Ahmad Zeki Saputra<span>.</span>
 </a>
 
 <ul class="menu" id="menu">
+
 <li><a href="#home">Beranda</a></li>
-<li><a href="#about">Tentang</a></li>
-<li><a href="#skills">Keahlian</a></li>
+<li><a href="#about">Profil</a></li>
+<li><a href="#skills">Skills</a></li>
 <li><a href="#portfolio">Project</a></li>
+<li><a href="#documentation">Dokumentasi</a></li>
 <li><a href="#certificate">Sertifikasi</a></li>
-<li><a href="#education">Pendidikan</a></li>
 <li><a href="#experience">Pengalaman</a></li>
 <li><a href="#contact">Kontak</a></li>
+
 </ul>
 
-<button class="toggle" id="toggle">☰</button>
+<button class="toggle" id="toggle">
+<i class="fa-solid fa-bars"></i>
+</button>
 
 </nav>
-</div>
+
 </header>
 
 
-<!-- HERO -->
-<section class="hero" id="home">
+<!-- ================= COVER ================= -->
+
+<section class="cover" id="home">
+
+<video
+class="cover-video"
+autoplay
+muted
+loop
+playsinline
+preload="metadata">
+
+<source src="images/cover.mp4" type="video/mp4">
+
+</video>
+
+<div class="cover-overlay"></div>
+
+<div class="cover-content">
+
+<div>
+
+<div class="label" style="color:#93c5fd;">
+IT PROFESSIONAL PORTFOLIO
+</div>
+
+<h2>
+Technology & Innovation
+</h2>
+
+<div class="cover-line"></div>
+
+<p>
+Web Development · Network · IoT · IT Administration
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= PROFILE ================= -->
+
+<div class="profile-area">
+
 <div class="container">
 
-<div class="hero-grid">
+<div class="profile-box fade">
 
-<div class="fade left">
+<img
+src="images/profile.jpg"
+class="profile"
+alt="Ahmad Zeki Saputra">
 
-<div class="label">Halo, saya</div>
+<div class="profile-info">
+
+<div class="label">
+Computer Engineering
+</div>
 
 <h1>
 Ahmad Zeki <span>Saputra</span>
 </h1>
 
-<div class="hero-title">
-Teknik Komputer · Web Developer · IoT
+<div class="title">
+Web Developer · Network Engineering · IoT · Administration
 </div>
 
 <p class="desc">
-Pengembangan website, Internet of Things, pengelolaan data,
-administrasi, serta teknologi informasi.
+Lulusan D3 Teknik Komputer yang memiliki ketertarikan
+dan pengalaman dalam pengembangan website, jaringan
+komputer, Internet of Things, administrasi dan
+pengelolaan data.
 </p>
 
-<div class="buttons">
+<div class="profile-links">
+
+<a href="mailto:zekikw040404@gmail.com">
+<i class="fa-solid fa-envelope"></i>
+Email
+</a>
+
+<a href="https://www.linkedin.com/in/ahmad-zeki-saputra-a95a40378"
+target="_blank"
+rel="noopener noreferrer">
+<i class="fa-brands fa-linkedin"></i>
+LinkedIn
+</a>
+
+<a href="https://github.com/zerobugteam-zekkk"
+target="_blank"
+rel="noopener noreferrer">
+<i class="fa-brands fa-github"></i>
+GitHub
+</a>
+
+<a href="https://www.instagram.com/zkii.ahmd"
+target="_blank"
+rel="noopener noreferrer">
+<i class="fa-brands fa-instagram"></i>
+Instagram
+</a>
+
+<a href="https://wa.me/6281229523471"
+target="_blank"
+rel="noopener noreferrer">
+<i class="fa-brands fa-whatsapp"></i>
+WhatsApp
+</a>
+
+</div>
+
+
+<!-- TOMBOL -->
+<div class="profile-buttons">
+
 <a href="#portfolio" class="btn primary">
+<i class="fa-solid fa-code"></i>
 Lihat Project
 </a>
 
-<a href="CV_Ahmad_Zeki_Saputra.pdf"
+<a
+href="CV_Ahmad_Zeki_Saputra.pdf"
 class="btn secondary"
 download>
+<i class="fa-solid fa-file-arrow-down"></i>
 Download CV
 </a>
-</div>
-
-</div>
-
-<div class="fade right">
-
-<img src="images/profile.jpg"
-class="profile"
-alt="Ahmad Zeki Saputra">
 
 </div>
 
 </div>
+
 </div>
-</section>
+
+</div>
 
 
-<!-- ABOUT -->
-<section id="about" class="gray">
+<!-- ================= ABOUT ================= -->
+
+<section id="about">
+
 <div class="container">
 
 <div class="fade">
-<div class="label">Tentang</div>
-<h2>Profil & Pengalaman</h2>
+
+<div class="label">
+Tentang Saya
+</div>
+
+<h2>
+Profil Profesional
+</h2>
+
 </div>
 
 <div class="about-grid">
 
 <div class="about-column">
 
-<div class="fade left">
+<div class="fade">
 
 <h3>Profil</h3>
 
 <p class="desc">
-Lulusan D3 Teknik Komputer dengan pengalaman dan ketertarikan pada pengembangan website, Internet of Things (IoT), administrasi, serta pengelolaan data. Memiliki pengalaman dalam pengembangan sistem berbasis website dan IoT, pengujian sistem, troubleshooting, serta pengelolaan administrasi dan data. Terbiasa bekerja secara teliti, sistematis, dan bertanggung jawab, serta mampu beradaptasi dengan lingkungan kerja dan mempelajari hal baru dengan cepat.
+
+Lulusan D3 Teknik Komputer dengan ketertarikan pada
+teknologi informasi, pengembangan website, network
+engineering, Internet of Things (IoT), administrasi
+dan pengelolaan data.
+
+Memiliki pengalaman dalam pengembangan sistem berbasis
+website dan IoT, konfigurasi serta troubleshooting
+jaringan, pengujian sistem, pengelolaan data dan
+administrasi.
+
+Terbiasa bekerja secara teliti, sistematis,
+bertanggung jawab serta mampu mempelajari
+teknologi baru dengan cepat.
+
 </p>
 
 </div>
 
-<div class="fade left">
+<div class="fade">
 
-<h3>Pengalaman & Kontribusi</h3>
+<h3>Network Engineering</h3>
 
 <p class="desc">
-Memiliki pengalaman mengerjakan berbagai proyek website dan Internet of Things (IoT), termasuk pengembangan sistem informasi perpustakaan berbasis Laravel yang terintegrasi dengan perangkat IoT. Memahami proses pengembangan, pengujian, dan troubleshooting sistem. Selain itu, memiliki pengalaman dalam administrasi, penginputan dan pengelolaan data, dokumentasi, serta pengarsipan dokumen secara teliti dan sistematis.
+
+Memiliki pemahaman dan pengalaman dalam instalasi,
+konfigurasi serta troubleshooting jaringan,
+perancangan topologi, IP Address, LAN, routing,
+TCP/IP serta penggunaan perangkat networking.
+
+Tools yang pernah digunakan antara lain Cisco,
+MikroTik dan Winbox.
+
 </p>
 
 </div>
 
 </div>
-
 
 <div class="about-column">
 
-<div class="fade right">
+<div class="fade">
 
-<h3>Tech Stack</h3>
-<p class="desc">
-Memiliki pengalaman mengerjakan berbagai project website dan IoT dengan menggunakan 
-beberapa teknologi seperti:
+<h3>Bidang Kompetensi</h3>
+
 <div class="tech">
 
-<div><b>Web:</b> HTML, CSS, JavaScript, PHP, Laravel</div>
-<div><b>Database:</b> MySQL</div>
-<div><b>IoT:</b> Mikrokontroler & Komponen IoT</div>
-<div><b>Komunikasi:</b> MQTT</div>
-<div><b>Office:</b> Microsoft Word & Excel</div>
-
-</div>
+<div>
+<b>Web Development:</b>
+HTML, CSS, JavaScript, PHP, Laravel
 </div>
 
+<div>
+<b>Network:</b>
+Cisco, MikroTik, Winbox, TCP/IP, Routing
+</div>
 
-<div class="fade right">
+<div>
+<b>IoT:</b>
+Mikrokontroler, MQTT, Node-RED
+</div>
 
-<h3>Mari Terhubung</h3>
+<div>
+<b>Database:</b>
+MySQL
+</div>
+
+<div>
+<b>Administrasi:</b>
+Microsoft Word, Excel, Data & Dokumentasi
+</div>
+
+</div>
+
+</div>
+
+<div class="fade">
+
+<h3>Terbuka untuk Kesempatan</h3>
 
 <p class="desc">
-Terbuka untuk kesempatan kerja, project, maupun kolaborasi di bidang teknologi informasi, pengembangan website, IoT, administrasi, dan pengelolaan data.
+
+Terbuka untuk kesempatan kerja maupun kolaborasi
+di bidang IT Support, Network Engineering,
+Web Development, IoT, Administrasi IT,
+dan bidang teknologi informasi lainnya.
+
 </p>
 
-<div class="socials">
-
-<a href="mailto:zekikw040404@gmail.com">
-<i class="fa-solid fa-envelope"></i>
-</a>
-
-<a href="https://www.linkedin.com/in/ahmad-zeki-saputra-a95a40378" target="_blank">
-<i class="fa-brands fa-linkedin-in"></i>
-</a>
-
-<a href="https://github.com/zerobugteam-zekkk/" target="_blank">
-<i class="fa-brands fa-github"></i>
-</a>
-
-<a href="https://www.instagram.com/zkii.ahmd" target="_blank">
-<i class="fa-brands fa-instagram"></i>
-</a>
-
-<a href="https://wa.me/6281229523471" target="_blank">
-<i class="fa-brands fa-whatsapp"></i>
-</a>
-
+</div>
 
 </div>
 
 </div>
 
 </div>
-</div>
-</div>
+
 </section>
 
 
-<!-- SKILLS -->
+<!-- ================= SPECIALITY ================= -->
+
+<section class="gray">
+
+<div class="container">
+
+<div class="fade">
+
+<div class="label">
+Fokus Profesional
+</div>
+
+<h2>
+Bidang yang Saya Tekuni
+</h2>
+
+</div>
+
+<div class="speciality">
+
+<div class="special fade">
+
+<i class="fa-solid fa-code"></i>
+
+<h3>Web Development</h3>
+
+<p>
+Website dan sistem informasi berbasis web.
+</p>
+
+</div>
+
+<div class="special fade">
+
+<i class="fa-solid fa-network-wired"></i>
+
+<h3>Network Engineering</h3>
+
+<p>
+Instalasi, konfigurasi dan troubleshooting jaringan.
+</p>
+
+</div>
+
+<div class="special fade">
+
+<i class="fa-solid fa-microchip"></i>
+
+<h3>Internet of Things</h3>
+
+<p>
+Integrasi perangkat IoT dengan sistem monitoring.
+</p>
+
+</div>
+
+<div class="special fade">
+
+<i class="fa-solid fa-database"></i>
+
+<h3>Data & Administration</h3>
+
+<p>
+Pengelolaan data dan administrasi secara sistematis.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= SKILLS ================= -->
+
 <section id="skills">
 
 <div class="container">
 
 <div class="fade">
 
-<div class="label">Keahlian</div>
+<div class="label">
+Skills
+</div>
 
-<h2>Skills & Technology</h2>
+<h2>
+Technology & Tools
+</h2>
 
 <p class="desc">
-Teknologi yang digunakan dalam pengembangan website,
-IoT, pengelolaan data, dan administrasi.
+Teknologi dan tools yang pernah digunakan dalam
+pengembangan website, jaringan, IoT dan administrasi.
 </p>
 
 </div>
 
-
 <div class="skills">
 
-<div class="skill fade">
-<img src="images/skills/html.png" alt="HTML">
-HTML
-</div>
-
-<div class="skill fade">
-<img src="images/skills/css.png" alt="CSS">
-CSS
-</div>
-
-<div class="skill fade">
-<img src="images/skills/javascript.png" alt="JavaScript">
-JavaScript
-</div>
-
-<div class="skill fade">
-<img src="images/skills/php.png" alt="PHP">
-PHP
-</div>
-
-<div class="skill fade">
-<img src="images/skills/laravel.png" alt="Laravel">
-Laravel
-</div>
-
-<div class="skill fade">
-<img src="images/skills/mysql.png" alt="MySQL">
-MySQL
-</div>
-
-<div class="skill fade">
-<img src="images/skills/iot.png" alt="IoT">
-IoT
-</div>
-
-<div class="skill fade">
-<img src="images/skills/mqtt.png" alt="MQTT">
-MQTT
-</div>
-
-<div class="skill fade">
-<img src="images/skills/word.png" alt="Microsoft Word">
-Microsoft Word
-</div>
-
-<div class="skill fade">
-<img src="images/skills/excel.png" alt="Microsoft Excel">
-Microsoft Excel
-</div>
+<div class="skill fade"><i class="fa-brands fa-html5"></i>HTML</div>
+<div class="skill fade"><i class="fa-brands fa-css3-alt"></i>CSS</div>
+<div class="skill fade"><i class="fa-brands fa-js"></i>JavaScript</div>
+<div class="skill fade"><i class="fa-brands fa-php"></i>PHP</div>
+<div class="skill fade"><i class="fa-brands fa-laravel"></i>Laravel</div>
+<div class="skill fade"><i class="fa-solid fa-database"></i>MySQL</div>
+<div class="skill fade"><i class="fa-solid fa-network-wired"></i>Cisco</div>
+<div class="skill fade"><i class="fa-solid fa-server"></i>MikroTik</div>
+<div class="skill fade"><i class="fa-solid fa-wifi"></i>Winbox</div>
+<div class="skill fade"><i class="fa-solid fa-microchip"></i>IoT</div>
+<div class="skill fade"><i class="fa-solid fa-tower-broadcast"></i>MQTT</div>
+<div class="skill fade"><i class="fa-solid fa-sitemap"></i>Network</div>
+<div class="skill fade"><i class="fa-solid fa-file-word"></i>Microsoft Word</div>
+<div class="skill fade"><i class="fa-solid fa-file-excel"></i>Microsoft Excel</div>
 
 </div>
 
 </div>
+
 </section>
 
 
-<!-- PROJECT -->
+<!-- ================= PROJECT ================= -->
+
 <section id="portfolio" class="gray">
 
 <div class="container">
 
 <div class="fade">
 
-<div class="label">Project</div>
+<div class="label">
+Portfolio
+</div>
 
-<h2>Hasil Pengembangan</h2>
+<h2>
+Project & Pengembangan
+</h2>
 
 <p class="desc">
-Beberapa project website dan Internet of Things yang pernah dikerjakan.
+Beberapa project yang dikembangkan sebagai bagian
+dari penerapan kemampuan teknologi, sistem informasi
+dan Internet of Things.
 </p>
 
 </div>
 
-
 <div class="grid">
 
-<!-- PROJECT 1 -->
 <article class="card fade">
 
-<img src="images/projects/nawasena.jpg"
+<div class="project-media">
+
+<img
+src="images/projects/nawasena.jpg"
 class="project-img"
 alt="Sistem Informasi Perpustakaan Nawasena">
 
+</div>
+
 <div class="card-body">
 
-<div class="label">Project 01</div>
+<div class="label">
+PROJECT 01 · SISTEM INFORMASI & IOT
+</div>
 
-<h3>Sistem Informasi Perpustakaan Nawasena</h3>
+<h3>
+Sistem Informasi Perpustakaan Nawasena
+</h3>
 
 <p>
-Sistem informasi perpustakaan berbasis website yang dikembangkan menggunakan Laravel dan terintegrasi dengan perangkat Internet of Things (IoT). Project ini mencakup pengelolaan data perpustakaan, proses peminjaman dan pengembalian buku, serta integrasi perangkat IoT untuk mendukung proses sistem.
-
+Sistem perpustakaan yang dikembangkan untuk
+mengintegrasikan proses pengelolaan koleksi,
+anggota, transaksi peminjaman dan pengembalian
+dengan perangkat IoT berbasis RFID.
 </p>
 
 <div class="tags">
 <span class="tag">Laravel</span>
 <span class="tag">PHP</span>
 <span class="tag">MySQL</span>
+<span class="tag">RFID</span>
 <span class="tag">IoT</span>
 </div>
 
-<a href="https://youtu.be/U6z5DlcoQCw?si=dBrHyhdeYLW_xY8s"
-target="_blank"
-class="project-link">
+<button
+class="project-link"
+onclick="openProject('nawasena')">
 
-<i class="fa-solid fa-arrow-up-right-from-square"></i>
-Lihat Website
+<i class="fa-solid fa-circle-info"></i>
+Detail Project
 
-</a>
+</button>
 
 </div>
+
 </article>
 
 
-<!-- PROJECT 2 -->
 <article class="card fade">
 
-<img src="images/projects/bandara.jpg"
+<div class="project-media">
+
+<img
+src="images/projects/bandara.jpg"
 class="project-img"
-alt="Website Bandara">
+alt="Website Bandara Abdul Rachman Saleh">
+
+</div>
 
 <div class="card-body">
 
-<div class="label">Project 02</div>
+<div class="label">
+PROJECT 02 · SISTEM INFORMASI
+</div>
 
-<h3>Website Bandara Abdul Rachman Saleh</h3>
+<h3>
+Website Bandara Abdul Rachman Saleh
+</h3>
 
 <p>
-Website informasi Bandara Abdul Rachman Saleh yang dikembangkan menggunakan Laravel untuk menyajikan informasi bandara secara terstruktur dan mudah diakses. Website ini juga dilengkapi dengan fitur informasi penerbangan dan integrasi API untuk menampilkan data penerbangan secara lebih dinamis.
-
+Project pengembangan sistem informasi bandara
+yang dirancang untuk menyediakan informasi
+penerbangan dan informasi layanan bandara
+kepada pengguna.
 </p>
 
 <div class="tags">
-<span class="tag">HTML</span>
-<span class="tag">CSS</span>
+<span class="tag">Laravel</span>
+<span class="tag">PHP</span>
 <span class="tag">JavaScript</span>
+<span class="tag">API</span>
 </div>
 
-<a href="https://abdurachmansaleh-airport.my.id/"
-target="_blank"
-class="project-link">
+<button
+class="project-link"
+onclick="openProject('bandara')">
 
-<i class="fa-solid fa-arrow-up-right-from-square"></i>
-Lihat Website
+<i class="fa-solid fa-circle-info"></i>
+Detail Project
 
-</a>
+</button>
 
 </div>
+
 </article>
 
 
-<!-- PROJECT 3 -->
 <article class="card fade">
 
-<img src="images/projects/smart-drop-point.jpg"
+<div class="project-media">
+
+<img
+src="images/projects/smart-drop-point.jpg"
 class="project-img"
 alt="Smart Drop Point">
 
+</div>
+
 <div class="card-body">
 
-<div class="label">Project 03</div>
+<div class="label">
+PROJECT 03 · INTERNET OF THINGS
+</div>
 
-<h3>Smart Drop Point</h3>
+<h3>
+Smart Drop Point
+</h3>
 
 <p>
-Project Internet of Things berupa Smart Drop Point berbasis mikrokontroler yang dirancang untuk mendukung proses penerimaan dan penyimpanan paket secara otomatis serta membantu meningkatkan kemudahan dan keamanan dalam pengelolaan paket.
-
+Perangkat Smart Drop Point berbasis IoT yang
+dirancang untuk membantu proses penerimaan,
+penyimpanan dan pengelolaan paket secara
+lebih terstruktur.
 </p>
 
 <div class="tags">
 <span class="tag">IoT</span>
+<span class="tag">ESP32</span>
 <span class="tag">MQTT</span>
-<span class="tag">Mikrokontroler</span>
+<span class="tag">Microcontroller</span>
 </div>
 
-<a href="https://smartdroppoint.my.id/"
-target="_blank"
-class="project-link">
+<button
+class="project-link"
+onclick="openProject('smartdrop')">
 
-<i class="fa-solid fa-arrow-up-right-from-square"></i>
-Lihat Website
+<i class="fa-solid fa-circle-info"></i>
+Detail Project
 
-</a>
+</button>
 
 </div>
+
 </article>
 
 
-<!-- PROJECT 4 -->
-<article class="card fade">
+<article class="card iot-card fade">
 
-<video class="project-img" controls preload="metadata">
-  <source src="videos/traffic-light.mp4" type="video/mp4">
-  Browser Anda tidak mendukung video.
+<div class="project-media">
+
+<video
+class="project-video"
+autoplay
+muted
+loop
+playsinline
+preload="metadata">
+
+<source
+src="images/projects/traffic-light.mp4"
+type="video/mp4">
+
 </video>
+
+<div class="video-badge">
+<i class="fa-solid fa-circle-play"></i>
+IoT Project
+</div>
+
+</div>
 
 <div class="card-body">
 
-<div class="label">Project 04</div>
+<div class="label">
+PROJECT 04 · INTERNET OF THINGS
+</div>
 
-<h3>IoT Traffic Light</h3>
+<h3>
+IoT Traffic Light
+</h3>
 
 <p>
-Project Internet of Things (IoT) berupa simulasi pengaturan lampu lalu lintas menggunakan mikrokontroler yang terintegrasi dengan Node-RED dan Telegram untuk mengontrol serta memantau kondisi lampu secara jarak jauh.
-
+Simulasi sistem lampu lalu lintas menggunakan
+mikrokontroler dengan sistem kontrol otomatis
+serta monitoring melalui Node-RED dan Telegram.
 </p>
 
 <div class="tags">
 <span class="tag">IoT</span>
 <span class="tag">C++</span>
-<span class="tag">Mikrokontroler</span>
+<span class="tag">Node-RED</span>
+<span class="tag">Telegram</span>
 </div>
 
-<a href="LINK_TRAFFIC_LIGHT"
-target="_blank"
-class="project-link">
+<button
+class="project-link"
+onclick="openProject('traffic')">
 
-<i class="fa-solid fa-arrow-up-right-from-square"></i>
-Lihat Website
+<i class="fa-solid fa-circle-info"></i>
+Detail Project
 
-</a>
+</button>
 
 </div>
+
 </article>
 
 </div>
+
 </div>
+
 </section>
 
 
-<!-- SERTIFIKASI -->
-<section id="certificate">
+<!-- ================= PROJECT MODAL ================= -->
+
+<div
+class="project-modal"
+id="projectModal"
+onclick="closeProject(event)">
+
+<div
+class="project-modal-box"
+onclick="event.stopPropagation()">
+
+<div class="project-modal-head">
+
+<h2 id="modalTitle">
+Detail Project
+</h2>
+
+<button
+class="project-modal-close"
+onclick="closeProject()">
+
+<i class="fa-solid fa-xmark"></i>
+
+</button>
+
+</div>
+
+<div
+class="project-detail"
+id="modalContent">
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ================= DOCUMENTATION ================= -->
+
+<section id="documentation">
 
 <div class="container">
 
 <div class="fade">
 
-<div class="label">Sertifikasi</div>
+<div class="label">
+Dokumentasi
+</div>
 
-<h2>Sertifikat & Kompetensi</h2>
+<h2>
+Kegiatan & Pengalaman
+</h2>
 
 <p class="desc">
-Sertifikasi dan pelatihan yang mendukung kompetensi
-di bidang teknologi dan pengembangan profesional.
+Dokumentasi kegiatan selama proses pembelajaran,
+pengembangan project dan pengalaman kerja.
 </p>
 
 </div>
 
+<div class="gallery">
+
+<div class="gallery-item fade">
+<img
+src="images/kegiatan/kegiatan1.jpg"
+alt="Pengembangan Project"
+onclick="zoomImage(this)">
+<div class="gallery-caption">
+Pengembangan Project
+</div>
+</div>
+
+<div class="gallery-item fade">
+<img
+src="images/kegiatan/kegiatan2.jpg"
+alt="Teknologi IoT"
+onclick="zoomImage(this)">
+<div class="gallery-caption">
+Teknologi & IoT
+</div>
+</div>
+
+<div class="gallery-item fade">
+<img
+src="images/kegiatan/kegiatan3.jpg"
+alt="Network Engineering"
+onclick="zoomImage(this)">
+<div class="gallery-caption">
+Network Engineering
+</div>
+</div>
+
+<div class="gallery-item fade">
+<img
+src="images/kegiatan/kegiatan4.jpg"
+alt="Pengalaman Kerja"
+onclick="zoomImage(this)">
+<div class="gallery-caption">
+Pengalaman Kerja
+</div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= CERTIFICATE ================= -->
+
+<section id="certificate" class="gray">
+
+<div class="container">
+
+<div class="fade">
+
+<div class="label">
+Sertifikasi
+</div>
+
+<h2>
+Sertifikat & Kompetensi
+</h2>
+
+</div>
 
 <div class="cert-grid">
 
 <div class="cert fade">
 
-<img src="images/certificates/network-administrator.jpg"
+<img
+src="images/certificates/network-administrator.jpg"
 alt="Network Administrator"
-onclick="zoomCert(this)">
+onclick="zoomImage(this)">
 
 <div class="cert-body">
+
 <div class="year">2026</div>
-<h3>Uji Kompetensi Network Administrator Madya</h3>
-<p>LSP P1 Politeknik Negeri Jember</p>
+
+<h3>
+Uji Kompetensi Network Administrator Madya
+</h3>
+
+<p>
+LSP P1 Politeknik Negeri Jember
+</p>
+
 </div>
 
 </div>
@@ -911,14 +2310,47 @@ onclick="zoomCert(this)">
 
 <div class="cert fade">
 
-<img src="images/certificates/mtcna.jpg"
+<img
+src="images/certificates/ept-lsp-politeknik-negeri-jember.jpg"
+alt="English Proficiency Test"
+onclick="zoomImage(this)">
+
+<div class="cert-body">
+
+<div class="year">2026</div>
+
+<h3>
+English Proficiency Test (EPT)
+</h3>
+
+<p>
+LSP Politeknik Negeri Jember
+</p>
+
+</div>
+
+</div>
+
+
+<div class="cert fade">
+
+<img
+src="images/certificates/mtcna.jpg"
 alt="MTCNA"
-onclick="zoomCert(this)">
+onclick="zoomImage(this)">
 
 <div class="cert-body">
+
 <div class="year">2022</div>
-<h3>MikroTik Certified Network Associate</h3>
-<p>MTCNA</p>
+
+<h3>
+MikroTik Certified Network Associate
+</h3>
+
+<p>
+MTCNA
+</p>
+
 </div>
 
 </div>
@@ -926,14 +2358,23 @@ onclick="zoomCert(this)">
 
 <div class="cert fade">
 
-<img src="images/certificates/google-it-support.jpg"
+<img
+src="images/certificates/google-it-support.jpg"
 alt="Google IT Support"
-onclick="zoomCert(this)">
+onclick="zoomImage(this)">
 
 <div class="cert-body">
+
 <div class="year">2022</div>
-<h3>IT Support Professional Certificate</h3>
-<p>Google — Coursera</p>
+
+<h3>
+IT Support Professional Certificate
+</h3>
+
+<p>
+Google — Coursera
+</p>
+
 </div>
 
 </div>
@@ -941,91 +2382,155 @@ onclick="zoomCert(this)">
 
 <div class="cert fade">
 
-<img src="images/certificates/soft-skills.jpg"
-alt="Soft Skills Training"
-onclick="zoomCert(this)">
+<img
+src="images/certificates/soft-skills.jpg"
+alt="Soft Skills"
+onclick="zoomImage(this)">
 
 <div class="cert-body">
+
 <div class="year">2022</div>
-<h3>Soft Skills Training</h3>
-<p>Work in Tech</p>
-</div>
+
+<h3>
+Soft Skills Training
+</h3>
+
+<p>
+Work in Tech
+</p>
 
 </div>
 
-
+</div>
 <div class="cert fade">
 
-<img src="images/certificates/job-seeking-clinic.jpg"
+<img
+src="images/certificates/job-seeking-clinic.jpg"
 alt="Job Seeking Clinic"
-onclick="zoomCert(this)">
+onclick="zoomImage(this)">
 
 <div class="cert-body">
+
 <div class="year">2022</div>
-<h3>Job Seeking Clinic</h3>
-<p>Work in Tech</p>
-</div>
+
+<h3>
+Job Seeking Clinic
+</h3>
+
+<p>
+Work in Tech
+</p>
 
 </div>
 
 </div>
 </div>
+
+</div>
+
 </section>
 
 
-<!-- PENDIDIKAN -->
-<section id="education" class="gray">
+<!-- ================= EDUCATION ================= -->
+
+<section>
 
 <div class="container">
 
 <div class="fade">
 
-<div class="label">Pendidikan</div>
-<h2>Riwayat Pendidikan</h2>
+<div class="label">
+Pendidikan
+</div>
+
+<h2>
+Riwayat Pendidikan
+</h2>
 
 </div>
+
+<div class="education-grid">
 
 <div class="edu fade">
 
-<div class="year">2023 — 2026</div>
+<div class="year">
+2021 — 2023
+</div>
 
-<h3>D3 Teknik Komputer</h3>
+<h3>
+SMK Informatika Darus Sholihin Puger
+</h3>
 
-<p>Politeknik Negeri Jember</p>
+<p>
+Jurusan Teknik Komputer dan Jaringan. Menempuh pendidikan
+yang berfokus pada dasar-dasar komputer, jaringan,
+perangkat keras, sistem operasi, instalasi jaringan
+serta troubleshooting.
+</p>
+
+</div>
+
+
+<div class="edu fade">
+
+<div class="year">
+2023 — 2026
+</div>
+
+<h3>
+D3 Teknik Komputer
+</h3>
+
+<p>
+Politeknik Negeri Jember. Menempuh pendidikan di bidang
+Teknik Komputer dengan fokus pada teknologi informasi,
+pengembangan sistem berbasis website, jaringan komputer,
+Internet of Things dan pengelolaan sistem.
+</p>
 
 </div>
 
 </div>
+
+</div>
+
 </section>
 
 
-<!-- PENGALAMAN -->
-<section id="experience">
+<!-- ================= EXPERIENCE ================= -->
+
+<section id="experience" class="gray">
 
 <div class="container">
 
 <div class="fade">
 
-<div class="label">Pengalaman</div>
-
-<h2>Pengalaman Kerja</h2>
-
+<div class="label">
+Pengalaman
 </div>
 
+<h2>
+Pengalaman Kerja
+</h2>
+
+</div>
 
 <div class="timeline">
 
 <div class="job fade">
 
-<div class="year">Freelance</div>
+<div class="year">
+2025 — Sekarang
+</div>
 
-<h3>Web Developer</h3>
+<h3>
+Web Developer
+</h3>
 
 <p><b>Freelance</b></p>
 
 <p>
-Mengembangkan website sesuai kebutuhan project dengan menggunakan teknologi web seperti HTML, CSS, JavaScript, PHP, dan Laravel. Melakukan pengembangan dan penyesuaian fitur, pengelolaan database, pengujian sistem, serta troubleshooting untuk memastikan website dapat berjalan dengan baik. Selain itu, membantu proses deployment dan melakukan perbaikan apabila ditemukan kendala pada sistem.
-
+Mengembangkan dan memelihara website menggunakan HTML, CSS, JavaScript, PHP, dan Laravel, mulai dari perancangan tampilan hingga implementasi fitur dan pengelolaan database. Melakukan pengembangan serta penyempurnaan fitur sesuai kebutuhan, pengujian dan troubleshooting untuk memastikan sistem berjalan dengan baik, melakukan perbaikan terhadap kendala teknis, serta membantu proses deployment dan pemeliharaan website.
 </p>
 
 </div>
@@ -1033,15 +2538,18 @@ Mengembangkan website sesuai kebutuhan project dengan menggunakan teknologi web 
 
 <div class="job fade">
 
-<div class="year">2025 — 2026</div>
+<div class="year">
+2025 — 2026
+</div>
 
-<h3>Staf Administrasi</h3>
+<h3>
+Staf Administrasi
+</h3>
 
 <p><b>PT Batu Mas Gemilang</b></p>
 
 <p>
-Mengelola kegiatan administrasi sehari-hari, melakukan penginputan dan pengelolaan data, menyiapkan serta mengarsipkan dokumen, melakukan pengecekan kelengkapan data, dan membantu penyusunan laporan. Terbiasa bekerja secara teliti, rapi, dan sistematis dalam menyelesaikan pekerjaan administrasi serta mendukung kebutuhan operasional perusahaan.
-
+Mengelola kegiatan administrasi dan penginputan data secara teliti dan sistematis sesuai SOP perusahaan, melakukan pengecekan kelengkapan dan kesesuaian data, mengarsipkan dokumen secara terstruktur, melakukan pembaruan serta pengelolaan data administrasi, membantu penyusunan laporan, dan memastikan setiap proses administrasi berjalan sesuai prosedur yang berlaku untuk mendukung kelancaran kegiatan operasional perusahaan.
 </p>
 
 </div>
@@ -1049,15 +2557,18 @@ Mengelola kegiatan administrasi sehari-hari, melakukan penginputan dan pengelola
 
 <div class="job fade">
 
-<div class="year">PKL</div>
+<div class="year">
+MAGANG
+</div>
 
-<h3>Pengembangan Sistem Informasi</h3>
+<h3>
+Pengembangan Sistem Informasi
+</h3>
 
 <p><b>Bakorwil III Malang</b></p>
 
 <p>
-Mengembangkan Sistem Informasi Perpustakaan Nawasena berbasis website menggunakan Laravel dan MySQL, mulai dari pengelolaan data hingga pengembangan fitur sistem. Melakukan integrasi dengan perangkat Internet of Things (IoT), pengujian sistem, troubleshooting, serta melakukan perbaikan untuk memastikan sistem dapat berjalan sesuai kebutuhan.
-
+Merancang dan mengembangkan Sistem Informasi Perpustakaan Nawasena berbasis website mulai dari tahap awal menggunakan Laravel dan MySQL. Melakukan perancangan struktur sistem, database, tampilan dan fitur, dilanjutkan dengan implementasi, pengujian, pengelolaan data, troubleshooting, serta perbaikan sistem untuk memastikan aplikasi berjalan dengan baik dan sesuai kebutuhan pengguna.
 </p>
 
 </div>
@@ -1065,15 +2576,18 @@ Mengembangkan Sistem Informasi Perpustakaan Nawasena berbasis website menggunaka
 
 <div class="job fade">
 
-<div class="year">2024 — 2025</div>
+<div class="year">
+2024 — 2025
+</div>
 
-<h3>Pramuniaga</h3>
+<h3>
+Pramuniaga
+</h3>
 
-<p><b>Pengalaman Retail</b></p>
+<p><b>Pt Senyum Media Utama</b></p>
 
 <p>
-Melayani pelanggan dengan memberikan informasi dan membantu memenuhi kebutuhan pelanggan, melakukan pengecekan serta pengelolaan stok barang, menata produk, dan membantu kegiatan operasional toko. Terbiasa bekerja dengan teliti, disiplin, bertanggung jawab, serta mampu bekerja secara individu maupun dalam tim.
-
+Melayani pelanggan dengan memberikan informasi dan membantu memenuhi kebutuhan produk, melakukan pengecekan dan pencatatan stok secara berkala, menata serta memastikan ketersediaan produk agar tetap rapi dan mudah ditemukan, melakukan pengecekan kondisi barang, serta mendukung kegiatan operasional toko sesuai dengan SOP perusahaan.
 </p>
 
 </div>
@@ -1081,79 +2595,114 @@ Melayani pelanggan dengan memberikan informasi dan membantu memenuhi kebutuhan p
 
 <div class="job fade">
 
-<div class="year">PKL</div>
+<div class="year">
+PKL
+</div>
 
-<h3>Praktik Kerja Lapangan</h3>
+<h3>
+Praktik Kerja Lapangan
+</h3>
 
-<p><b>PT Telkom Akses</b></p>
+<p><b>PT Telkom Akses Jember</b></p>
 
 <p>
-Membantu kegiatan operasional warehouse, melakukan penerimaan dan pengecekan barang, pengelolaan serta pencatatan stok, penginputan data barang, penataan dan pengarsipan dokumen, serta membantu memastikan proses keluar masuk barang berjalan dengan baik dan sesuai kebutuhan operasional.
-
+Membantu kegiatan operasional warehouse, melakukan pengecekan dan pencatatan barang masuk maupun keluar, memastikan kesesuaian jumlah dan kondisi barang, melakukan pencatatan serta penginputan data stok, mengelola dan mengarsipkan dokumen operasional, serta mendukung proses administrasi dan kegiatan warehouse sesuai dengan SOP yang berlaku.
 </p>
 
 </div>
 
 </div>
+
 </div>
+
 </section>
 
 
-<!-- CONTACT -->
-<section id="contact" class="gray">
+<!-- ================= CONTACT ================= -->
+
+<section id="contact">
 
 <div class="container">
 
 <div class="contact fade">
 
-<div class="label">Kontak</div>
+<div class="label">
+Kontak
+</div>
 
-<h2>Mari Terhubung</h2>
+<h2>
+Mari Terhubung
+</h2>
 
 <p class="desc">
-Terbuka untuk kesempatan kerja, project dan kolaborasi
-di bidang teknologi informasi, IoT, website maupun administrasi.
-</p>
 
+Terbuka untuk kesempatan kerja, project dan kolaborasi
+di bidang Web Development, Network Engineering,
+IoT, IT Support maupun Administrasi.
+
+</p>
 
 <div class="socials">
 
-<a href="https://www.linkedin.com/in/ahmad-zeki-saputra-a95a40378" target="_blank">
+<a href="mailto:zekikw040404@gmail.com"
+title="Email">
+<i class="fa-solid fa-envelope"></i>
+</a>
+
+<a href="https://www.linkedin.com/in/ahmad-zeki-saputra-a95a40378"
+target="_blank"
+rel="noopener noreferrer"
+title="LinkedIn">
 <i class="fa-brands fa-linkedin-in"></i>
 </a>
 
-<a href="https://github.com/zerobugteam-zekkk/" target="_blank">
+<a href="https://github.com/zerobugteam-zekkk"
+target="_blank"
+rel="noopener noreferrer"
+title="GitHub">
 <i class="fa-brands fa-github"></i>
 </a>
 
-<a href="https://www.instagram.com/zkii.ahmd" target="_blank">
+<a href="https://www.instagram.com/zkii.ahmd"
+target="_blank"
+rel="noopener noreferrer"
+title="Instagram">
 <i class="fa-brands fa-instagram"></i>
 </a>
 
-<a href="https://wa.me/6281229523471" target="_blank">
+<a href="https://wa.me/6281229523471"
+target="_blank"
+rel="noopener noreferrer"
+title="WhatsApp">
 <i class="fa-brands fa-whatsapp"></i>
 </a>
 
 
 </div>
 
-
 <div class="buttons" style="justify-content:center">
 
-<a href="CV_Ahmad_Zeki_Saputra.pdf"
+<a
+href="CV_Ahmad_Zeki_Saputra.pdf"
 class="btn primary"
 download>
+
+<i class="fa-solid fa-download"></i>
 Download CV
+
 </a>
 
 </div>
 
 </div>
+
 </div>
+
 </section>
 
 
-<!-- FOOTER -->
+<!-- ================= FOOTER ================= -->
+
 <footer>
 
 <div class="container">
@@ -1163,23 +2712,28 @@ Download CV
 <div>
 
 <h2>
-Ahmad Zeki<br>Saputra
+Ahmad Zeki Saputra
 </h2>
 
-<a href="mailto:EMAIL_KAMU">
+<a href="mailto:zekikw040404@gmail.com">
 zekikw040404@gmail.com
 </a>
 
-<p>Jl.Ahmad Jani No 36, Desa Kebonlancing, Kecamatan Puger, Kabupaten Jember, Provinsi Jawa Timur</p>
+<p>
+Puger, Jember, Jawa Timur
+</p>
 
 </div>
 
 
 <div>
 
-<h3>Keahlian</h3>
+<h3>
+Bidang
+</h3>
 
 <a href="#skills">Web Development</a>
+<a href="#skills">Network Engineering</a>
 <a href="#skills">Internet of Things</a>
 <a href="#skills">Administrasi</a>
 
@@ -1188,86 +2742,95 @@ zekikw040404@gmail.com
 
 <div>
 
-<h3>Tautan</h3>
+<h3>
+Navigasi
+</h3>
 
 <a href="#home">Beranda</a>
+<a href="#about">Profil</a>
 <a href="#portfolio">Project</a>
-<a href="#certificate">Sertifikasi</a>
+<a href="#documentation">Dokumentasi</a>
 <a href="#experience">Pengalaman</a>
+<a href="#contact">Kontak</a>
 
 </div>
 
 </div>
-
 
 <div class="line"></div>
 
-
-<div class="socials">
-
-<a href="https://www.linkedin.com/in/ahmad-zeki-saputra-a95a40378" target="_blank">
-<i class="fa-brands fa-linkedin-in"></i>
-</a>
-
-<a href="https://github.com/zerobugteam-zekkk/" target="_blank">
-<i class="fa-brands fa-github"></i>
-</a>
-
-<a href="https://www.instagram.com/zkii.ahmd" target="_blank">
-<i class="fa-brands fa-instagram"></i>
-</a>
-
-<a href="https://wa.me/6281229523471" target="_blank">
-<i class="fa-brands fa-whatsapp"></i>
-</a>
-
-</div>
-
-
 <div class="copy">
-© 2026 <b>Ahmad Zeki Saputra</b>. All Rights Reserved.
+
+© 2026 <b>Ahmad Zeki Saputra</b>.
+All Rights Reserved.
+
 </div>
 
 </div>
+
 </footer>
 
 
-<!-- ZOOM SERTIFIKAT -->
-<div class="lightbox" id="lightbox" onclick="closeZoom()">
+<!-- ================= LIGHTBOX ================= -->
 
-<button class="close">×</button>
+<div
+class="lightbox"
+id="lightbox"
+onclick="closeZoom()">
 
-<img id="zoomImage"
-alt="Sertifikat"
-onclick="event.stopPropagation()">
+<button
+class="close"
+onclick="closeZoom()">
+×
+</button>
+
+<img
+id="zoomImage"
+alt="Dokumentasi">
 
 </div>
 
 
-<!-- CHAT -->
-<button class="chat-btn" id="chatBtn">
-💬
+<!-- ================= CHAT ================= -->
+
+<button
+class="chat-btn"
+id="chatBtn">
+
+<i class="fa-solid fa-comments"></i>
+
 </button>
+
 
 <div class="chat" id="chat">
 
 <div class="chat-head">
+
+<i class="fa-solid fa-robot"></i>
 Asisten Portfolio Ahmad Zeki
+
 </div>
 
 <div class="chat-body" id="chatBody">
 
 <div class="bot">
-Halo! Saya Asisten Portfolio Ahmad Zeki Saputra.
-Silakan tanyakan tentang profil, pendidikan, pengalaman,
-project, keahlian, sertifikasi, atau CV Ahmad Zeki.
+
+Halo! 👋<br><br>
+
+Saya Asisten Portfolio Ahmad Zeki.
+Silakan tanyakan tentang profil,
+project, pengalaman, skill,
+network, IoT atau sertifikasi.
+
 </div>
 
 </div>
 
 <div class="chat-input">
 
-<input id="chatInput" placeholder="Tanyakan tentang saya...">
+<input
+id="chatInput"
+placeholder="Tanyakan tentang saya...">
 
 <button id="send">
 Kirim
@@ -1277,447 +2840,868 @@ Kirim
 
 </div>
 
-<!-- BACK TO TOP -->
-<button class="top" id="top">
+
+<!-- ================= BACK TOP ================= -->
+
+<button
+class="top"
+id="top">
+
 <i class="fa-solid fa-arrow-up"></i>
+
 </button>
 
 
 <script>
-const $=id=>document.getElementById(id);
 
-/* MENU */
-$('toggle').onclick=()=>$('menu').classList.toggle('active');
+/* ================= HELPER ================= */
 
-document.querySelectorAll('.menu a').forEach(a=>{
-a.onclick=()=>$('menu').classList.remove('active');
+const $ = id => document.getElementById(id);
+
+
+/* ================= MOBILE MENU ================= */
+
+$('toggle').onclick = () => {
+
+    $('menu').classList.toggle('active');
+
+};
+
+document.querySelectorAll('.menu a').forEach(link => {
+
+    link.onclick = () => {
+        $('menu').classList.remove('active');
+    };
+
 });
 
 
-/* ANIMATION */
-const observer=new IntersectionObserver(entries=>{
-entries.forEach(e=>{
-if(e.isIntersecting)e.target.classList.add('show');
-else e.target.classList.remove('show');
+/* ================= SCROLL ANIMATION ================= */
+
+const observer = new IntersectionObserver(
+
+entries => {
+
+    entries.forEach(entry => {
+
+        if(entry.isIntersecting){
+            entry.target.classList.add('show');
+        }
+
+    });
+
+},
+{
+    threshold:.12
+}
+
+);
+
+document
+.querySelectorAll('.fade')
+.forEach(element => observer.observe(element));
+
+
+/* ================= BACK TO TOP ================= */
+
+window.addEventListener('scroll', () => {
+
+    $('top').classList.toggle(
+        'show',
+        window.scrollY > 500
+    );
+
 });
-},{threshold:.12});
 
-document.querySelectorAll('.fade')
-.forEach(e=>observer.observe(e));
+$('top').onclick = () => {
 
+    window.scrollTo({
+        top:0,
+        behavior:'smooth'
+    });
 
-/* BACK TO TOP */
-window.addEventListener('scroll',()=>{
-$('top').classList.toggle('show',scrollY>500);
-});
-
-$('top').onclick=()=>{
-scrollTo({top:0,behavior:'smooth'});
 };
 
 
-/* ZOOM CERTIFICATE */
-function zoomCert(img){
-$('zoomImage').src=img.src;
-$('lightbox').classList.add('active');
+/* ================= PROJECT DETAIL ================= */
+
+const projects = {
+
+nawasena: {
+
+title:"Sistem Informasi Perpustakaan Nawasena",
+
+image:"images/projects/nawasena.jpg",
+
+content:`
+
+<h3>Latar Belakang</h3>
+
+<p>
+Project ini dikembangkan sebagai solusi untuk membantu
+pengelolaan perpustakaan secara terintegrasi. Sistem
+dirancang untuk menghubungkan proses administrasi
+perpustakaan dengan perangkat Internet of Things
+berbasis RFID sehingga proses identifikasi dan transaksi
+dapat dilakukan secara lebih terstruktur.
+</p>
+
+<h3>Tujuan Project</h3>
+
+<p>
+Membangun sistem informasi perpustakaan yang mampu
+mendukung pengelolaan data koleksi, anggota serta
+transaksi peminjaman dan pengembalian buku sekaligus
+mengintegrasikan perangkat IoT dengan sistem.
+</p>
+
+<div class="detail-grid">
+
+<div class="detail-box">
+
+<h4>
+<i class="fa-solid fa-gears"></i>
+Konsep Sistem
+</h4>
+
+<p>
+Sistem menggunakan website sebagai pusat pengelolaan
+data dan perangkat RFID sebagai media identifikasi
+anggota maupun koleksi buku serta peminjaman dan pengembalian mandiri.
+</p>
+
+</div>
+
+<div class="detail-box">
+
+<h4>
+<i class="fa-solid fa-user-gear"></i>
+Peran Saya
+</h4>
+
+<p>
+Perancangan, pengembangan sistem, pengelolaan database,
+integrasi IoT, pengujian dan troubleshooting.
+</p>
+
+</div>
+
+</div>
+
+<h3>Fitur & Implementasi</h3>
+
+<ul class="detail-list">
+
+<li>Pengelolaan data koleksi buku.</li>
+<li>Pengelolaan data anggota perpustakaan.</li>
+<li>Proses peminjaman dan pengembalian buku.</li>
+<li>Identifikasi menggunakan RFID.</li>
+<li>Integrasi perangkat IoT dengan sistem informasi.</li>
+<li>Pengelolaan database menggunakan MySQL.</li>
+<li>Pengujian dan troubleshooting sistem.</li>
+
+</ul>
+
+<h3>Teknologi</h3>
+
+<div class="detail-tags">
+
+<span class="tag">Laravel</span>
+<span class="tag">PHP</span>
+<span class="tag">MySQL</span>
+<span class="tag">RFID</span>
+<span class="tag">ESP32</span>
+<span class="tag">MQTT</span>
+<span class="tag">IoT</span>
+
+</div>
+
+<h3>Hasil Project</h3>
+
+<p>
+Menghasilkan sistem informasi perpustakaan yang
+mengintegrasikan pengelolaan data berbasis website
+dengan perangkat IoT sehingga proses pengelolaan
+perpustakaan dapat dilakukan secara lebih terintegrasi.
+</p>
+
+<a
+href="https://youtu.be/U6z5DlcoQCw?si=VhLAwpn2WwloJrzB"
+target="_blank"
+class="detail-link">
+
+<i class="fa-brands fa-youtube"></i>
+Lihat Demonstrasi Project
+
+</a>
+
+`
+
+},
+
+
+bandara: {
+
+title:"Website Bandara Abdul Rachman Saleh",
+
+image:"images/projects/bandara.jpg",
+
+content:`
+
+<h3>Latar Belakang</h3>
+
+<p>
+Project ini merupakan pengembangan sistem informasi
+untuk menyediakan informasi mengenai Bandara Abdul
+Rachman Saleh kepada pengguna secara terstruktur
+dan mudah diakses.
+</p>
+
+<h3>Tujuan Project</h3>
+
+<p>
+Menyediakan media informasi digital yang dapat
+menyampaikan informasi bandara, penerbangan dan
+informasi pendukung lainnya kepada masyarakat
+maupun pengguna layanan bandara.
+</p>
+
+<div class="detail-grid">
+
+<div class="detail-box">
+
+<h4>
+<i class="fa-solid fa-bullseye"></i>
+Fokus Project
+</h4>
+
+<p>
+Penyediaan informasi bandara dan penerbangan
+dalam satu sistem informasi digital.
+</p>
+
+</div>
+
+<div class="detail-box">
+
+<h4>
+<i class="fa-solid fa-user-gear"></i>
+Peran Saya
+</h4>
+
+<p>
+Pengembangan sistem, implementasi tampilan,
+pengelolaan data dan integrasi kebutuhan sistem.
+</p>
+
+</div>
+
+</div>
+
+<h3>Fitur & Implementasi</h3>
+
+<ul class="detail-list">
+
+<li>Informasi umum bandara.</li>
+<li>Informasi penerbangan.</li>
+<li>Penyajian informasi layanan.</li>
+<li>Pengelolaan data informasi.</li>
+<li>Integrasi API.</li>
+<li>Pengembangan sistem berbasis web.</li>
+
+</ul>
+
+<h3>Teknologi</h3>
+
+<div class="detail-tags">
+
+<span class="tag">Laravel</span>
+<span class="tag">PHP</span>
+<span class="tag">JavaScript</span>
+<span class="tag">API</span>
+<span class="tag">HTML</span>
+<span class="tag">CSS</span>
+
+</div>
+
+<h3>Hasil Project</h3>
+
+<p>
+Menghasilkan sistem informasi berbasis website
+yang digunakan untuk menyajikan informasi mengenai
+bandara dan penerbangan secara digital.
+</p>
+
+<a
+href="https://abdurachmansaleh-airport.my.id/"
+target="_blank"
+class="detail-link">
+
+<i class="fa-solid fa-arrow-up-right-from-square"></i>
+Lihat Project
+
+</a>
+
+`
+
+},
+
+
+smartdrop: {
+
+title:"Smart Drop Point",
+
+image:"images/projects/smart-drop-point.jpg",
+
+content:`
+
+<h3>Latar Belakang</h3>
+
+<p>
+Smart Drop Point merupakan project Internet of Things
+yang dirancang sebagai perangkat penerimaan dan
+penyimpanan paket dengan memanfaatkan mikrokontroler
+serta komunikasi data secara digital.
+</p>
+
+<h3>Tujuan Project</h3>
+
+<p>
+Membuat konsep tempat penerimaan paket yang dapat
+membantu proses penyimpanan paket secara lebih aman,
+terstruktur dan dapat dikembangkan dengan sistem
+monitoring berbasis IoT.
+</p>
+
+<div class="detail-grid">
+
+<div class="detail-box">
+
+<h4>
+<i class="fa-solid fa-microchip"></i>
+Perangkat
+</h4>
+
+<p>
+Menggunakan mikrokontroler ESP32 sebagai pusat
+kendali perangkat IoT.
+</p>
+
+</div>
+
+<div class="detail-box">
+
+<h4>
+<i class="fa-solid fa-tower-broadcast"></i>
+Komunikasi
+</h4>
+
+<p>
+Menggunakan MQTT sebagai mekanisme komunikasi
+data antara perangkat dan sistem.
+</p>
+
+</div>
+
+</div>
+
+<h3>Konsep & Implementasi</h3>
+
+<ul class="detail-list">
+
+<li>Perangkat menerima input dari pengguna.</li>
+<li>Mikrokontroler memproses kondisi perangkat.</li>
+<li>Data dikirim melalui koneksi jaringan.</li>
+<li>Komunikasi perangkat menggunakan MQTT.</li>
+<li>Sistem dapat dikembangkan untuk monitoring.</li>
+<li>Perangkat dirancang untuk mendukung proses penerimaan dan penyimpanan paket.</li>
+
+</ul>
+
+<h3>Teknologi</h3>
+
+<div class="detail-tags">
+
+<span class="tag">ESP32</span>
+<span class="tag">IoT</span>
+<span class="tag">MQTT</span>
+<span class="tag">Microcontroller</span>
+<span class="tag">Network</span>
+
+</div>
+
+<h3>Hasil Project</h3>
+
+<p>
+Menghasilkan prototype Smart Drop Point berbasis
+Internet of Things yang menggabungkan perangkat
+fisik, mikrokontroler dan komunikasi data untuk
+mendukung proses penerimaan serta pengelolaan paket.
+</p>
+
+<a
+href="https://smartdroppoint.my.id/"
+target="_blank"
+class="detail-link">
+
+<i class="fa-solid fa-arrow-up-right-from-square"></i>
+Lihat Project
+
+</a>
+
+`
+
+},
+
+
+traffic: {
+
+title:"IoT Traffic Light",
+
+image:"images/projects/traffic-light.jpg",
+
+content:`
+
+<h3>Latar Belakang</h3>
+
+<p>
+Project IoT Traffic Light merupakan simulasi sistem
+lampu lalu lintas berbasis mikrokontroler yang dibuat
+untuk menerapkan konsep otomatisasi, komunikasi IoT
+dan monitoring perangkat.
+</p>
+
+<h3>Tujuan Project</h3>
+
+<p>
+Membuat sistem simulasi lampu lalu lintas yang dapat
+dikontrol secara otomatis serta memungkinkan kondisi
+perangkat dipantau melalui sistem monitoring.
+</p>
+
+<div class="detail-grid">
+
+<div class="detail-box">
+
+<h4>
+<i class="fa-solid fa-microchip"></i>
+Kontrol
+</h4>
+
+<p>
+Mikrokontroler digunakan sebagai pusat pengendalian
+urutan lampu lalu lintas.
+</p>
+
+</div>
+
+<div class="detail-box">
+
+<h4>
+<i class="fa-solid fa-chart-line"></i>
+Monitoring
+</h4>
+
+<p>
+Node-RED dan Telegram digunakan sebagai bagian
+dari sistem monitoring dan komunikasi.
+</p>
+
+</div>
+
+</div>
+
+<h3>Fitur & Implementasi</h3>
+
+<ul class="detail-list">
+
+<li>Pengaturan lampu merah, kuning dan hijau.</li>
+<li>Sistem kontrol otomatis.</li>
+<li>Komunikasi perangkat IoT.</li>
+<li>Monitoring melalui Node-RED.</li>
+<li>Integrasi Telegram.</li>
+<li>Implementasi mikrokontroler.</li>
+
+</ul>
+
+<h3>Teknologi</h3>
+
+<div class="detail-tags">
+
+<span class="tag">IoT</span>
+<span class="tag">C++</span>
+<span class="tag">Microcontroller</span>
+<span class="tag">Node-RED</span>
+<span class="tag">Telegram</span>
+
+</div>
+
+<h3>Hasil Project</h3>
+
+<p>
+Menghasilkan prototype sistem traffic light yang
+dapat menjalankan siklus lampu secara otomatis dan
+menerapkan konsep monitoring berbasis Internet of Things.
+</p>
+
+`
+
+}
+
+};
+
+
+/* ================= OPEN PROJECT ================= */
+
+function openProject(id){
+
+    const project = projects[id];
+
+    if(!project) return;
+
+    $('modalTitle').textContent = project.title;
+
+    $('modalContent').innerHTML = `
+
+        <img
+        src="${project.image}"
+        class="project-detail-cover"
+        alt="${project.title}">
+
+        ${project.content}
+
+    `;
+
+    $('projectModal').classList.add('active');
+
+    document.body.style.overflow='hidden';
+
+}
+
+
+/* ================= CLOSE PROJECT ================= */
+
+function closeProject(event){
+
+    if(
+        event &&
+        event.target !== $('projectModal')
+    ){
+        return;
+    }
+
+    $('projectModal').classList.remove('active');
+
+    document.body.style.overflow='';
+
+}
+
+
+/* ================= ESC PROJECT ================= */
+
+document.addEventListener('keydown',event=>{
+
+    if(event.key==='Escape'){
+
+        $('projectModal').classList.remove('active');
+
+        document.body.style.overflow='';
+
+        closeZoom();
+
+    }
+
+});
+
+
+/* ================= IMAGE LIGHTBOX ================= */
+
+function zoomImage(image){
+
+    $('zoomImage').src=image.src;
+
+    $('lightbox').classList.add('active');
+
 }
 
 function closeZoom(){
-$('lightbox').classList.remove('active');
-};
+
+    $('lightbox').classList.remove('active');
+
+}
 
 
-/* CHAT */
+/* ================= CHAT ================= */
+
 $('chatBtn').onclick=()=>{
-$('chat').classList.toggle('active');
 
-if($('chat').classList.contains('active')){
-$('chatInput').focus();
-}
+    $('chat').classList.toggle('active');
+
+    if($('chat').classList.contains('active')){
+
+        $('chatInput').focus();
+
+    }
+
 };
 
 
-/*
-=========================================
-DATA PORTFOLIO AHMAD ZEKI SAPUTRA
-=========================================
-*/
-
-const portfolioData = {
-
-nama: "Ahmad Zeki Saputra",
-
-profil:
-"Lulusan D3 Teknik Komputer dengan pengalaman dan ketertarikan pada pengembangan website, Internet of Things (IoT), administrasi, serta pengelolaan data. Memiliki pengalaman dalam pengembangan sistem berbasis website dan IoT, pengujian sistem, troubleshooting, serta pengelolaan administrasi dan data. Terbiasa bekerja secara teliti, sistematis, dan bertanggung jawab, serta mampu beradaptasi dengan lingkungan kerja dan mempelajari hal baru dengan cepat.",
-
-pendidikan:
-"D3 Teknik Komputer di Politeknik Negeri Jember, periode 2023 sampai 2026.",
-
-keahlian:
-"HTML, CSS, JavaScript, PHP, Laravel, MySQL, Internet of Things (IoT), MQTT, Microsoft Word dan Microsoft Excel.",
-
-project: [
-"Sistem Informasi Perpustakaan Nawasena berbasis website menggunakan Laravel dan MySQL yang terintegrasi dengan perangkat Internet of Things (IoT).",
-"Website Bandara Abdul Rachman Saleh yang dikembangkan menggunakan Laravel untuk menyajikan informasi bandara secara terstruktur dan mudah diakses, serta dilengkapi informasi penerbangan dan integrasi API.",
-"Smart Drop Point berbasis Internet of Things yang dirancang untuk mendukung proses penerimaan dan penyimpanan paket secara otomatis.",
-"IoT Traffic Light berupa simulasi pengaturan lampu lalu lintas menggunakan mikrokontroler yang terintegrasi dengan Node-RED dan Telegram."
-],
-
-pengalaman: [
-"Web Developer Freelance: mengembangkan website menggunakan HTML, CSS, JavaScript, PHP, dan Laravel, melakukan pengembangan fitur, pengelolaan database, pengujian sistem, troubleshooting, serta deployment.",
-"Staf Administrasi di PT Batu Mas Gemilang: mengelola administrasi, penginputan dan pengelolaan data, pengecekan kelengkapan data, pengarsipan dokumen, serta membantu penyusunan laporan.",
-"Pengembangan Sistem Informasi di Bakorwil III Malang: mengembangkan Sistem Informasi Perpustakaan Nawasena menggunakan Laravel dan MySQL, integrasi IoT, pengujian sistem, troubleshooting, dan perbaikan sistem.",
-"Pramuniaga: melayani pelanggan, melakukan pengecekan dan pengelolaan stok barang, menata produk, serta mendukung kegiatan operasional toko.",
-"PKL di PT Telkom Akses: membantu kegiatan operasional warehouse, penerimaan dan pengecekan barang, pengelolaan serta pencatatan stok, penginputan data barang, penataan dokumen, serta proses keluar masuk barang."
-],
-
-sertifikasi: [
-"Uji Kompetensi Network Administrator Madya - LSP P1 Politeknik Negeri Jember, 2026.",
-"MikroTik Certified Network Associate (MTCNA), 2022.",
-"IT Support Professional Certificate - Google Coursera, 2022.",
-"Soft Skills Training - Work in Tech, 2022.",
-"Job Seeking Clinic - Work in Tech, 2022."
-],
-
-kontak:
-"Email: zekikw040404@gmail.com. LinkedIn: ahmad-zeki-saputra-a95a40378. GitHub: zerobugteam-zekkk. Instagram: zkii.ahmd. WhatsApp: 081229523471."
-};
-
-
-/*
-=========================================
-CHATBOT
-=========================================
-*/
-
-function getLocalAnswer(text){
-
-const q=text.toLowerCase().trim();
-
-
-/* SALAM */
-if(
-/^(halo|hai|hello|hi|assalamualaikum|assalamualaikum wr wb)[!. ]*$/i
-.test(q)
-){
-return `
-Halo! 👋 Saya Asisten Portfolio Ahmad Zeki Saputra.
-
-Ahmad Zeki merupakan lulusan D3 Teknik Komputer
-yang memiliki pengalaman di bidang pengembangan website,
-Internet of Things (IoT), administrasi, dan pengelolaan data.
-
-Silakan tanyakan tentang profil, pendidikan, pengalaman,
-project, keahlian, sertifikasi, atau CV.
-`;
-}
-
-
-/* SIAPA */
-if(
-/(siapa|tentang|profil|perkenalan|ahmad zeki|zeki)/i.test(q)
-){
-return `
-<b>Ahmad Zeki Saputra</b> adalah lulusan D3 Teknik Komputer
-Politeknik Negeri Jember.
-
-Memiliki ketertarikan dan pengalaman di bidang
-pengembangan website, Internet of Things (IoT),
-administrasi, dan pengelolaan data.
-
-Ahmad Zeki juga memiliki pengalaman mengembangkan
-sistem berbasis Laravel dan IoT, melakukan pengujian,
-troubleshooting, serta menangani pekerjaan administrasi.
-`;
-}
-
-
-/* PENDIDIKAN */
-if(
-/(pendidikan|kuliah|kampus|jurusan|d3|teknik komputer)/i.test(q)
-){
-return `
-<b>Pendidikan:</b><br><br>
-D3 Teknik Komputer<br>
-Politeknik Negeri Jember<br>
-2023 — 2026
-`;
-}
-
-
-/* PROJECT */
-if(
-/(project|projek|portofolio|portfolio|karya)/i.test(q)
-){
-return `
-<b>Beberapa project Ahmad Zeki:</b><br><br>
+function answer(text){
 
-1. <b>Sistem Informasi Perpustakaan Nawasena</b><br>
-Website berbasis Laravel dan MySQL yang terintegrasi
-dengan perangkat IoT untuk mendukung sistem perpustakaan.
+    const q=text.toLowerCase();
 
-<br><br>
+    if(/halo|hai|hello|hi/.test(q)){
 
-2. <b>Website Bandara Abdul Rachman Saleh</b><br>
-Website berbasis Laravel yang menyajikan informasi
-bandara dan informasi penerbangan dengan integrasi API.
+        return `
+        Halo! 👋<br><br>
+        Saya Asisten Portfolio Ahmad Zeki Saputra.
+        Silakan tanyakan tentang profil,
+        project, pengalaman, skill,
+        network, IoT atau sertifikasi.
+        `;
 
-<br><br>
+    }
 
-3. <b>Smart Drop Point</b><br>
-Project IoT untuk mendukung proses penerimaan dan
-penyimpanan paket secara otomatis.
 
-<br><br>
+    if(/siapa|profil|ahmad|zeki/.test(q)){
 
-4. <b>IoT Traffic Light</b><br>
-Simulasi lampu lalu lintas menggunakan mikrokontroler
-yang terintegrasi dengan Node-RED dan Telegram.
-`;
-}
+        return `
+        <b>Ahmad Zeki Saputra</b><br><br>
 
+        Lulusan D3 Teknik Komputer Politeknik Negeri
+        Jember dengan ketertarikan di bidang
+        Web Development, Network Engineering,
+        Internet of Things dan administrasi.
+        `;
 
-/* SKILL */
-if(
-/(skill|keahlian|teknologi|tech stack|bisa apa|kemampuan)/i.test(q)
-){
-return `
-<b>Keahlian dan teknologi:</b><br><br>
-
-• HTML<br>
-• CSS<br>
-• JavaScript<br>
-• PHP<br>
-• Laravel<br>
-• MySQL<br>
-• Internet of Things (IoT)<br>
-• MQTT<br>
-• Microsoft Word<br>
-• Microsoft Excel
-`;
-}
-
-
-/* PENGALAMAN */
-if(
-/(pengalaman|kerja|pekerjaan|pernah kerja|experience)/i.test(q)
-){
-return `
-<b>Pengalaman:</b><br><br>
-
-• <b>Web Developer - Freelance</b><br>
-Mengembangkan website, pengembangan fitur,
-database, pengujian, troubleshooting, dan deployment.
-
-<br><br>
-
-• <b>Staf Administrasi - PT Batu Mas Gemilang</b><br>
-Administrasi, penginputan data, pengelolaan data,
-pengarsipan dokumen, dan penyusunan laporan.
-
-<br><br>
-
-• <b>Bakorwil III Malang</b><br>
-Pengembangan Sistem Informasi Perpustakaan Nawasena
-menggunakan Laravel, MySQL dan integrasi IoT.
-
-<br><br>
-
-• <b>Pramuniaga</b><br>
-Pelayanan pelanggan, pengelolaan stok dan operasional toko.
-
-<br><br>
-
-• <b>PT Telkom Akses</b><br>
-Kegiatan operasional warehouse, pengecekan barang,
-pencatatan stok, penginputan data dan pengelolaan dokumen.
-`;
-}
-
-
-/* SERTIFIKASI */
-if(
-/(sertifikat|sertifikasi|certificate|kompetensi)/i.test(q)
-){
-return `
-<b>Sertifikasi Ahmad Zeki:</b><br><br>
-
-• Uji Kompetensi Network Administrator Madya -
-LSP P1 Politeknik Negeri Jember (2026)<br><br>
-
-• MikroTik Certified Network Associate (MTCNA) (2022)<br><br>
-
-• IT Support Professional Certificate -
-Google Coursera (2022)<br><br>
-
-• Soft Skills Training - Work in Tech (2022)<br><br>
-
-• Job Seeking Clinic - Work in Tech (2022)
-`;
-}
-
-
-/* CV */
-if(
-/(cv|resume|curriculum vitae)/i.test(q)
-){
-return `
-CV Ahmad Zeki Saputra dapat diunduh melalui tombol
-<b>Download CV</b> yang tersedia pada website portfolio.
-`;
-}
-
-
-/* KONTAK */
-if(
-/(kontak|contact|email|whatsapp|wa|linkedin|github|instagram)/i.test(q)
-){
-return `
-<b>Kontak Ahmad Zeki Saputra:</b><br><br>
+    }
 
-Email: zekikw040404@gmail.com<br>
-WhatsApp: 081229523471<br>
-LinkedIn: ahmad-zeki-saputra-a95a40378<br>
-GitHub: zerobugteam-zekkk<br>
-Instagram: zkii.ahmd
-`;
-}
 
+    if(/pendidikan|kuliah|kampus|jurusan|smk/.test(q)){
 
-/* WEB DEVELOPMENT */
-if(
-/(website|web developer|laravel|php|frontend|backend)/i.test(q)
-){
-return `
-Ahmad Zeki memiliki pengalaman dalam pengembangan
-website menggunakan HTML, CSS, JavaScript, PHP,
-Laravel dan MySQL.
+        return `
+        <b>Riwayat Pendidikan</b><br><br>
 
-Beberapa project yang dikerjakan antara lain
-Sistem Informasi Perpustakaan Nawasena dan
-Website Bandara Abdul Rachman Saleh.
-`;
-}
+        <b>SMK Informatika Darus Sholihin Puger</b><br>
+        Teknik Komputer dan Jaringan<br>
+        2021 — 2023<br><br>
 
+        <b>D3 Teknik Komputer</b><br>
+        Politeknik Negeri Jember<br>
+        2023 — 2026
+        `;
 
-/* IOT */
-if(
-/(iot|internet of things|mikrokontroler|mqtt|node-red|telegram)/i.test(q)
-){
-return `
-Ahmad Zeki memiliki pengalaman mengerjakan project
-Internet of Things (IoT), termasuk integrasi
-mikrokontroler, MQTT, Node-RED dan Telegram.
+    }
 
-Project yang pernah dikerjakan antara lain
-Sistem Informasi Perpustakaan Nawasena,
-Smart Drop Point, dan IoT Traffic Light.
-`;
-}
 
+    if(/network|jaringan|cisco|mikrotik|winbox|routing|troubleshoot/.test(q)){
 
-/* ADMINISTRASI */
-if(
-/(admin|administrasi|data|penginputan|arsip|dokumen|laporan)/i.test(q)
-){
-return `
-Ahmad Zeki memiliki pengalaman dalam pekerjaan
-administrasi seperti penginputan dan pengelolaan data,
-pengecekan data, pengarsipan dokumen,
-dokumentasi, serta membantu penyusunan laporan.
+        return `
+        <b>Network Engineering</b><br><br>
 
-Pengalaman tersebut diperoleh antara lain dari
-PT Batu Mas Gemilang dan PT Telkom Akses.
-`;
-}
+        Instalasi, konfigurasi dan troubleshooting
+        jaringan, IP Address, TCP/IP, routing,
+        Cisco, MikroTik dan Winbox.
+        `;
 
+    }
 
-/* DEFAULT */
-return `
-Maaf, informasi tersebut belum tersedia dalam data
-portfolio Ahmad Zeki.
 
-Saya dapat membantu menjawab pertanyaan mengenai:
+    if(/web|website|php|laravel|javascript/.test(q)){
 
-• Profil<br>
-• Pendidikan<br>
-• Pengalaman kerja<br>
-• Project<br>
-• Keahlian<br>
-• IoT<br>
-• Web Development<br>
-• Sertifikasi<br>
-• CV<br>
-• Kontak
-`;
-}
+        return `
+        <b>Web Development</b><br><br>
 
+        HTML, CSS, JavaScript, PHP, Laravel
+        dan MySQL.
+        `;
 
-/* SEND MESSAGE */
+    }
 
-function send(){
 
-const input=$('chatInput');
-const text=input.value.trim();
+    if(/iot|mqtt|mikrokontroler|node-red|smart drop/.test(q)){
 
-if(!text)return;
+        return `
+        <b>Internet of Things</b><br><br>
 
+        Project IoT yang pernah dikembangkan:
 
-/* PESAN USER */
+        <br><br>
 
-$('chatBody').innerHTML+=
-`<div class="user">${escapeHTML(text)}</div>`;
+        • Smart Drop Point<br>
+        • IoT Traffic Light<br>
+        • Integrasi RFID pada Perpustakaan Nawasena
 
+        `;
 
-/* JAWABAN */
+    }
 
-const answer=getLocalAnswer(text);
 
+    if(/project|projek|portfolio|portofolio/.test(q)){
 
-/* DELAY AGAR TERASA SEPERTI CHATBOT */
+        return `
+        <b>Project</b><br><br>
 
-setTimeout(()=>{
+        1. Sistem Informasi Perpustakaan Nawasena<br>
+        2. Website Bandara Abdul Rachman Saleh<br>
+        3. Smart Drop Point<br>
+        4. IoT Traffic Light
+        `;
 
-$('chatBody').innerHTML+=
-`<div class="bot">${answer}</div>`;
+    }
 
-$('chatBody').scrollTop=
-$('chatBody').scrollHeight;
 
-},400);
+    if(/pengalaman|kerja|experience/.test(q)){
 
+        return `
+        <b>Pengalaman</b><br><br>
 
-input.value='';
+        • Web Developer Freelance<br>
+        • Staf Administrasi PT Batu Mas Gemilang<br>
+        • Pengembangan Sistem Informasi Bakorwil III Malang<br>
+        • Pramuniaga<br>
+        • PKL PT Telkom Akses
+        `;
 
-$('chatBody').scrollTop=
-$('chatBody').scrollHeight;
+    }
+
+
+    if(/sertifikat|sertifikasi|kompetensi|ept|english/.test(q)){
+
+        return `
+        <b>Sertifikasi</b><br><br>
+
+        • Network Administrator Madya — 2026<br>
+        • English Proficiency Test — 2026<br>
+        • MTCNA — 2022<br>
+        • Google IT Support — 2022<br>
+        • Soft Skills Training — 2022
+        `;
+
+    }
+
+
+    if(/kontak|email|whatsapp|wa|linkedin|github|instagram/.test(q)){
+
+    return `
+    <b>Kontak Ahmad Zeki Saputra</b><br><br>
+
+    <b>Email:</b><br>
+    zekikw040404@gmail.com<br><br>
+
+    <b>WhatsApp:</b><br>
+    081229523471<br><br>
+
+    <b>LinkedIn:</b><br>
+    Ahmad Zeki Saputra<br><br>
+
+    <b>GitHub:</b><br>
+    zerobugteam-zekkk<br><br>
+
+    <b>Instagram:</b><br>
+    @zkii.ahmd
+    `;
 
 }
 
 
-/* MENCEGAH HTML INJECTION */
+    return `
+    Maaf, informasi tersebut belum tersedia.
+    <br><br>
+
+    Saya dapat membantu menjawab tentang:
+
+    <br><br>
+
+    • Profil<br>
+    • Pendidikan<br>
+    • Pengalaman<br>
+    • Project<br>
+    • Network Engineering<br>
+    • Web Development<br>
+    • IoT<br>
+    • Sertifikasi<br>
+    • Kontak
+    `;
+
+}
+
 
 function escapeHTML(text){
 
-return text
-.replace(/&/g,"&amp;")
-.replace(/</g,"&lt;")
-.replace(/>/g,"&gt;")
-.replace(/"/g,"&quot;")
-.replace(/'/g,"&#039;");
+    return text
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#039;");
+
+}
+
+
+function send(){
+
+    const input=$('chatInput');
+
+    const text=input.value.trim();
+
+    if(!text) return;
+
+    $('chatBody').innerHTML+=`
+
+        <div class="user">
+            ${escapeHTML(text)}
+        </div>
+
+    `;
+
+    input.value="";
+
+    $('chatBody').scrollTop=
+    $('chatBody').scrollHeight;
+
+    setTimeout(()=>{
+
+        $('chatBody').innerHTML+=`
+
+            <div class="bot">
+                ${answer(text)}
+            </div>
+
+        `;
+
+        $('chatBody').scrollTop=
+        $('chatBody').scrollHeight;
+
+    },350);
 
 }
 
 
 $('send').onclick=send;
 
-$('chatInput').onkeydown=e=>{
 
-if(e.key==='Enter'){
-send();
-}
+$('chatInput').onkeydown=event=>{
+
+    if(event.key==="Enter"){
+        send();
+    }
 
 };
+
+
+/* ================= VIDEO FALLBACK ================= */
+
+document.querySelectorAll('video').forEach(video=>{
+
+    video.addEventListener('error',()=>{
+
+        video.style.background="#020617";
+
+    });
+
+});
+
 </script>
 
 </body>
