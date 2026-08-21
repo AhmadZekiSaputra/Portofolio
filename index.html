@@ -666,21 +666,27 @@ nav{
 
 .project-modal{
     position:fixed;
-    inset:0;
-    z-index:3000;
+
+    /* Jangan lagi inset:0 */
+    top:80px;
+    left:0;
+    right:0;
+    bottom:0;
+
+    z-index:99999;
 
     display:none;
+
     align-items:flex-start;
     justify-content:center;
 
-    /* Jarak aman dari header utama */
-    padding:90px 16px 25px;
+    padding:20px 15px 25px;
 
     background:rgba(2,6,23,.82);
+
     backdrop-filter:blur(8px);
 
     overflow-y:auto;
-    overscroll-behavior:contain;
 }
 
 .project-modal.active{
@@ -695,11 +701,7 @@ nav{
 
     width:min(800px,100%);
 
-    /*
-     * Menyisakan ruang untuk:
-     * header utama + jarak atas + bawah
-     */
-    max-height:calc(100vh - 115px);
+    max-height:calc(100vh - 120px);
 
     overflow-y:auto;
     overflow-x:hidden;
@@ -715,12 +717,6 @@ nav{
         0 30px 80px rgba(0,0,0,.35);
 
     animation:modalIn .3s ease;
-
-    /*
-     * Mencegah modal terdorong keluar
-     * ketika viewport kecil
-     */
-    flex-shrink:0;
 }
 
 .project-modal-box::-webkit-scrollbar{
@@ -734,7 +730,7 @@ nav{
 
     from{
         opacity:0;
-        transform:translateY(25px) scale(.97);
+        transform:translateY(20px) scale(.98);
     }
 
     to{
@@ -749,11 +745,15 @@ nav{
 
 .project-modal-head{
     position:sticky;
+
     top:0;
-    z-index:20;
+
+    z-index:100;
 
     display:flex;
+
     justify-content:space-between;
+
     align-items:center;
 
     min-height:70px;
@@ -761,6 +761,7 @@ nav{
     padding:18px 25px;
 
     color:#fff;
+
     background:#020617;
 
     border-radius:18px 18px 0 0;
@@ -770,40 +771,42 @@ nav{
 }
 
 .project-modal-head h2{
+
     margin:0;
 
     color:#fff;
 
     font-size:23px;
-    line-height:1.3;
 
-    padding-right:15px;
+    line-height:1.3;
 }
 
 .project-modal-close{
-    flex:0 0 auto;
+
+    flex-shrink:0;
 
     width:38px;
     height:38px;
 
     border:0;
+
     border-radius:50%;
 
     color:#fff;
+
     background:#ffffff18;
 
     font-size:22px;
-    line-height:1;
 
     cursor:pointer;
 
-    transition:
-        background .2s ease,
-        transform .2s ease;
+    transition:.2s;
 }
 
 .project-modal-close:hover{
+
     background:#ef4444;
+
     transform:rotate(90deg);
 }
 
@@ -811,13 +814,16 @@ nav{
 /* ================= PROJECT DETAIL ================= */
 
 .project-detail{
+
     padding:28px;
 }
 
 .project-detail-cover{
+
     display:block;
 
     width:100%;
+
     height:300px;
 
     object-fit:cover;
@@ -828,19 +834,20 @@ nav{
 }
 
 .project-detail h3{
+
     margin-top:22px;
+
     margin-bottom:8px;
 
     font-size:16px;
-    line-height:1.4;
 }
 
 .project-detail p{
-    margin-bottom:10px;
 
     color:#64748b;
 
     font-size:13px;
+
     line-height:1.7;
 
     text-align:justify;
@@ -850,6 +857,7 @@ nav{
 /* ================= DETAIL GRID ================= */
 
 .detail-grid{
+
     display:grid;
 
     grid-template-columns:1fr 1fr;
@@ -860,6 +868,7 @@ nav{
 }
 
 .detail-box{
+
     padding:17px;
 
     background:#f8fafc;
@@ -870,6 +879,7 @@ nav{
 }
 
 .detail-box h4{
+
     margin:0 0 6px;
 
     color:#0f172a;
@@ -877,16 +887,13 @@ nav{
     font-family:Poppins,sans-serif;
 
     font-size:13px;
-    line-height:1.4;
 }
 
 .detail-box p{
+
     margin:0;
 
-    color:#64748b;
-
     font-size:11px;
-    line-height:1.6;
 
     text-align:left;
 }
@@ -895,16 +902,16 @@ nav{
 /* ================= DETAIL LIST ================= */
 
 .detail-list{
+
     margin:8px 0 0 18px;
-    padding:0;
 
     color:#64748b;
 
     font-size:12px;
-    line-height:1.6;
 }
 
 .detail-list li{
+
     margin-bottom:5px;
 }
 
@@ -912,7 +919,9 @@ nav{
 /* ================= DETAIL TAGS ================= */
 
 .detail-tags{
+
     display:flex;
+
     flex-wrap:wrap;
 
     gap:7px;
@@ -920,26 +929,15 @@ nav{
     margin-top:12px;
 }
 
-.detail-tags span{
-    max-width:100%;
-
-    padding:5px 9px;
-
-    background:#eff6ff;
-
-    border-radius:6px;
-
-    color:#2563eb;
-
-    font-size:11px;
-}
-
 
 /* ================= DETAIL LINK ================= */
 
 .detail-link{
+
     display:inline-flex;
+
     align-items:center;
+
     justify-content:center;
 
     gap:8px;
@@ -955,18 +953,15 @@ nav{
     border-radius:8px;
 
     font-size:12px;
+
     font-weight:600;
 
     text-decoration:none;
-
-    transition:
-        background .2s ease,
-        transform .2s ease;
 }
 
 .detail-link:hover{
+
     background:#1d4ed8;
-    transform:translateY(-2px);
 }
 
 
@@ -977,11 +972,15 @@ nav{
 @media(max-width:900px){
 
     .project-modal{
-        padding:85px 14px 20px;
+
+        top:75px;
+
+        padding:15px 12px 20px;
     }
 
     .project-modal-box{
-        max-height:calc(100vh - 105px);
+
+        max-height:calc(100vh - 95px);
     }
 
 }
@@ -996,42 +995,32 @@ nav{
     .project-modal{
 
         /*
-         * Header mobile biasanya lebih tinggi.
-         * 85px memberi ruang aman agar modal
-         * tidak tertutup header utama.
+         * Modal benar-benar dimulai
+         * SETELAH header utama
          */
-        padding:
-            85px
-            8px
-            15px;
+        top:70px;
+
+        left:0;
+        right:0;
+        bottom:0;
+
+        padding:10px 8px 15px;
 
         align-items:flex-start;
-
-        overflow-y:auto;
     }
-
 
     .project-modal-box{
 
         width:100%;
 
-        /*
-         * Tinggi disesuaikan dengan layar mobile
-         */
-        max-height:calc(100vh - 100px);
+        max-height:calc(100vh - 80px);
 
         border-radius:14px;
-
-        box-shadow:
-            0 20px 50px rgba(0,0,0,.35);
     }
-
-
-    /* ================= MOBILE MODAL HEADER ================= */
 
     .project-modal-head{
 
-        min-height:62px;
+        min-height:60px;
 
         padding:14px 15px;
 
@@ -1042,37 +1031,27 @@ nav{
 
         font-size:17px;
 
-        line-height:1.3;
-
         padding-right:8px;
     }
 
     .project-modal-close{
 
         width:34px;
+
         height:34px;
 
         font-size:20px;
     }
 
-
-    /* ================= MOBILE CONTENT ================= */
-
     .project-detail{
 
-        padding:18px 16px 22px;
+        padding:18px 15px 22px;
     }
-
 
     .project-detail-cover{
 
-        width:100%;
-
         height:auto;
 
-        /*
-         * Rasio gambar tetap bagus
-         */
         aspect-ratio:16 / 9;
 
         object-fit:cover;
@@ -1082,16 +1061,10 @@ nav{
         margin-bottom:20px;
     }
 
-
     .project-detail h3{
-
-        margin-top:18px;
-
-        margin-bottom:7px;
 
         font-size:15px;
     }
-
 
     .project-detail p{
 
@@ -1102,84 +1075,35 @@ nav{
         text-align:left;
     }
 
-
-    /* ================= MOBILE GRID ================= */
-
     .detail-grid{
 
         grid-template-columns:1fr;
 
         gap:10px;
-
-        margin-top:15px;
     }
-
 
     .detail-box{
 
         padding:14px;
-
-        border-radius:9px;
     }
-
-
-    .detail-box h4{
-
-        font-size:12px;
-    }
-
-
-    .detail-box p{
-
-        font-size:11px;
-    }
-
-
-    /* ================= MOBILE LIST ================= */
 
     .detail-list{
 
-        margin-left:17px;
-
         font-size:11px;
-
-        line-height:1.6;
     }
-
-
-    /* ================= MOBILE TAGS ================= */
-
-    .detail-tags{
-
-        gap:6px;
-    }
-
-    .detail-tags span{
-
-        font-size:10px;
-
-        padding:5px 8px;
-    }
-
-
-    /* ================= MOBILE BUTTON ================= */
 
     .detail-link{
 
         width:100%;
 
         margin-top:20px;
-
-        padding:12px 15px;
-
-        font-size:12px;
     }
 
 }
 
 
 /* =====================================================
-   VERY SMALL MOBILE
+   HP KECIL
    ===================================================== */
 
 @media(max-width:380px){
@@ -1187,22 +1111,23 @@ nav{
     .project-modal{
 
         /*
-         * Sedikit lebih banyak ruang untuk
-         * header utama pada HP kecil
+         * Jika header mobile lebih tinggi
          */
-        padding-top:80px;
+        top:65px;
+
+        padding:8px 6px 12px;
     }
 
     .project-modal-box{
 
-        max-height:calc(100vh - 95px);
+        max-height:calc(100vh - 73px);
     }
 
     .project-modal-head{
 
-        padding:12px 13px;
+        min-height:56px;
 
-        min-height:58px;
+        padding:12px;
     }
 
     .project-modal-head h2{
@@ -1210,17 +1135,9 @@ nav{
         font-size:15px;
     }
 
-    .project-modal-close{
-
-        width:32px;
-        height:32px;
-
-        font-size:18px;
-    }
-
     .project-detail{
 
-        padding:15px 13px 20px;
+        padding:15px 12px 18px;
     }
 
 }
