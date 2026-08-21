@@ -661,33 +661,40 @@ nav{
     box-shadow:0 10px 35px rgba(37,99,235,.06);
 }
 
-
 /* ================= PROJECT DETAIL MODAL ================= */
 
 .project-modal{
     position:fixed;
     inset:0;
     z-index:3000;
+
     display:none;
-    align-items:center;
+    align-items:flex-start;
     justify-content:center;
-    padding:20px;
+
+    /* Jarak dari header utama */
+    padding:90px 10px 20px;
+
     background:rgba(2,6,23,.82);
     backdrop-filter:blur(8px);
+
+    overflow-y:auto;
 }
 
 .project-modal.active{
     display:flex;
 }
+
 .project-modal-box{
     position:relative;
 
-    width:min(900px,100%);
-    max-height:90vh;
+    width:min(800px,100%);
+
+    /* Sedikit lebih kecil agar aman di layar */
+    max-height:calc(100vh - 110px);
 
     overflow-y:auto;
 
-    /* Hilangkan scrollbar bawaan */
     scrollbar-width:none;
     -ms-overflow-style:none;
 
@@ -717,17 +724,26 @@ nav{
     }
 }
 
+
+/* ================= MODAL HEADER ================= */
+
 .project-modal-head{
     position:sticky;
     top:0;
-    z-index:2;
+    z-index:10;
+
     display:flex;
     justify-content:space-between;
     align-items:center;
+
     padding:20px 25px;
+
     color:#fff;
     background:#020617;
-    border-radius:18px 18px 0 0;
+
+    border-radius:15px 15px 0 0;
+
+    box-shadow:0 4px 15px rgba(0,0,0,.15);
 }
 
 .project-modal-head h2{
@@ -739,17 +755,26 @@ nav{
 .project-modal-close{
     width:38px;
     height:38px;
+
     border:0;
     border-radius:50%;
+
     color:#fff;
     background:#ffffff18;
+
     font-size:22px;
+
+    cursor:pointer;
+
     transition:.2s;
 }
 
 .project-modal-close:hover{
     background:#ef4444;
 }
+
+
+/* ================= PROJECT DETAIL ================= */
 
 .project-detail{
     padding:28px;
@@ -758,14 +783,18 @@ nav{
 .project-detail-cover{
     width:100%;
     height:300px;
+
     object-fit:cover;
+
     border-radius:12px;
+
     margin-bottom:25px;
 }
 
 .project-detail h3{
     margin-top:22px;
     margin-bottom:8px;
+
     font-size:16px;
 }
 
@@ -778,20 +807,27 @@ nav{
 .detail-grid{
     display:grid;
     grid-template-columns:1fr 1fr;
+
     gap:15px;
+
     margin-top:18px;
 }
 
 .detail-box{
     padding:17px;
+
     background:#f8fafc;
+
     border:1px solid #e2e8f0;
+
     border-radius:10px;
 }
 
 .detail-box h4{
     margin-bottom:6px;
+
     color:#0f172a;
+
     font-family:Poppins,sans-serif;
     font-size:13px;
 }
@@ -803,7 +839,9 @@ nav{
 
 .detail-list{
     margin:8px 0 0 18px;
+
     color:#64748b;
+
     font-size:12px;
 }
 
@@ -814,25 +852,73 @@ nav{
 .detail-tags{
     display:flex;
     flex-wrap:wrap;
+
     gap:7px;
+
     margin-top:12px;
 }
 
 .detail-link{
     display:inline-flex;
     align-items:center;
+
     gap:8px;
+
     margin-top:25px;
+
     padding:11px 16px;
+
     color:#fff;
+
     background:#2563eb;
+
     border-radius:8px;
+
     font-size:12px;
     font-weight:600;
+
+    text-decoration:none;
 }
 
 .detail-link:hover{
     background:#1d4ed8;
+}
+
+
+/* ================= MOBILE ================= */
+
+@media(max-width:600px){
+
+    .project-modal{
+        padding:75px 8px 15px;
+    }
+
+    .project-modal-box{
+        max-height:calc(100vh - 90px);
+        border-radius:14px;
+    }
+
+    .project-modal-head{
+        padding:16px 18px;
+    }
+
+    .project-modal-head h2{
+        font-size:18px;
+        padding-right:10px;
+    }
+
+    .project-detail{
+        padding:20px;
+    }
+
+    .project-detail-cover{
+        height:200px;
+    }
+
+    .detail-grid{
+        grid-template-columns:1fr;
+    }
+
 }
 
 
@@ -1545,12 +1631,13 @@ preload="metadata">
 
 <div>
 
-<div class="label" style="color:#93c5fd;">
-IT PROFESSIONAL PORToFOLIO
+<div class="label" style="color:#2563eb;">
+    IT PROFESSIONAL PORTFOLIO
 </div>
 
 <h2>
-Technology & Innovation
+    Technology Skills.<br>
+    Real-World Solutions.
 </h2>
 
 <div class="cover-line"></div>
@@ -1580,7 +1667,7 @@ alt="Ahmad Zeki Saputra">
 <div class="profile-info">
 
 <div class="label">
-Computer Engineering
+Halo Semua 👋, Saya
 </div>
 
 <h1>
