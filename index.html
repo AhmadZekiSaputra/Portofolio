@@ -1455,6 +1455,11 @@
       width: 0 !important;
       height: 0 !important;
     }
+    @media (max-width: 560px) {
+  .footer {
+    text-align: center;
+  }
+}
   </style>
   </style>
 </head>
@@ -2338,10 +2343,8 @@
         $("chatInput").focus();
       }
     };
-
     function answer(text) {
       const q = text.toLowerCase();
-
       if (/halo|hai|hello|hi/.test(q)) {
         return `Halo! 👋<br><br>Saya Asisten Portfolio Ahmad Zeki Saputra. Silakan tanyakan tentang profil, project, pengalaman, skill, network, IoT atau sertifikasi.`;
       }
@@ -2372,7 +2375,6 @@
       if (/kontak|email|whatsapp|wa|linkedin|github|instagram/.test(q)) {
         return `<b>Kontak Ahmad Zeki Saputra</b><br><br><b>Email:</b><br>zekikw040404@gmail.com<br><br><b>WhatsApp:</b><br>081229523471<br><br><b>LinkedIn:</b><br>Ahmad Zeki Saputra<br><br><b>GitHub:</b><br>zerobugteam-zekkk<br><br><b>Instagram:</b><br>@zkii.ahmd`;
       }
-
       return `Maaf, informasi tersebut belum tersedia.<br><br>Saya dapat membantu menjawab tentang:<br><br>• Profil<br>• Pendidikan<br>• Pengalaman<br>• Project<br>• Network Engineering<br>• Web Development<br>• IoT<br>• Sertifikasi<br>• Kontak`;
     }
 
@@ -2386,7 +2388,9 @@
     }
 
     function send() {
-      const input = $("chatInput");
+      const input = $
+      
+      ("chatInput");
       const text = input.value.trim();
       if (!text) return;
 
